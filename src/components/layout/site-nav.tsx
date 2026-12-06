@@ -13,21 +13,12 @@ import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Monogram, StatusDot } from "@/components/ui/marks";
 import { LocalTime } from "@/components/ui/local-time";
+import { navItems, type SectionId } from "@/content/nav";
 import { profile, socials } from "@/content/profile";
 import { ease, spring } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 import { usePrefersReducedMotion } from "@/lib/hooks";
 
-export const navItems = [
-  { id: "about", label: "About", n: "01" },
-  { id: "work", label: "Work", n: "02" },
-  { id: "stack", label: "Stack", n: "03" },
-  { id: "achievements", label: "Achievements", n: "04" },
-  { id: "journey", label: "Journey", n: "05" },
-  { id: "contact", label: "Contact", n: "06" },
-] as const;
-
-type SectionId = (typeof navItems)[number]["id"];
 
 export function SiteNav() {
   const [active, setActive] = useState<SectionId | null>(null);
@@ -110,6 +101,14 @@ export function SiteNav() {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 1, ease: ease.outExpo, delay: 0.2 }}
       >
+        {/* Scrim: keeps the monogram and pill legible over scrolling content */}
+        <div
+          aria-hidden="true"
+          className={cn(
+            "absolute inset-x-0 top-0 -z-10 h-[calc(var(--nav-h)+2.5rem)] bg-gradient-to-b from-carbon via-carbon/75 to-transparent transition-opacity duration-500",
+            scrolled ? "opacity-100" : "opacity-0",
+          )}
+        />
         <div className="shell flex h-[var(--nav-h)] items-center justify-between gap-6">
           {/* Monogram */}
           <a

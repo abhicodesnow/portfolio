@@ -18,14 +18,14 @@ const ACCENT = "#4767e6";
 
 function Slide({ i, children, progress }: { i: number; children: React.ReactNode; progress: MotionValue<number> }) {
   const offset = i - 2;
-  const x = useTransform(progress, [0, 1], ["0%", `${offset * 54}%`]);
-  const y = useTransform(progress, [0, 1], ["0%", `${Math.abs(offset) * 9 - 4}%`]);
+  const x = useTransform(progress, [0, 1], ["0%", `${offset * 50}%`]);
+  const y = useTransform(progress, [0, 1], ["0%", `${Math.abs(offset) * 8 - 3}%`]);
   const rotate = useTransform(progress, [0, 1], [offset * 1.5, offset * 7]);
   const scale = useTransform(progress, [0, 1], [1 - Math.abs(offset) * 0.03, 1 - Math.abs(offset) * 0.07]);
   return (
     <motion.div
       style={{ x, y, rotate, scale, zIndex: 10 - Math.abs(offset) }}
-      className="absolute left-1/2 top-[48%] aspect-[16/9] w-[46%] origin-[50%_120%] -translate-x-1/2 overflow-hidden rounded-[4px] bg-paper shadow-[0_30px_60px_-20px_rgba(0,0,0,0.7),0_0_0_1px_rgba(255,255,255,0.06)]"
+      className="absolute left-1/2 top-1/2 aspect-[16/9] w-[50%] origin-[50%_120%] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-[4px] bg-paper shadow-[0_30px_60px_-20px_rgba(0,0,0,0.7),0_0_0_1px_rgba(255,255,255,0.06)]"
     >
       <div className="absolute inset-0 p-[6%]" style={{ color: INK }}>
         {children}
@@ -94,7 +94,7 @@ export function DeckFigure() {
         </div>
 
         {/* Generated deck */}
-        <div className="absolute inset-x-0 bottom-0 top-[30%]">
+        <div className="absolute inset-x-0 bottom-[2%] top-[29%]">
           <Slide i={0} progress={fanned}>
             <div className="flex h-full flex-col justify-between">
               <span className="font-mono uppercase tracking-[0.08em] opacity-60" style={{ fontSize: fs(4, 0.5, 7) }}>

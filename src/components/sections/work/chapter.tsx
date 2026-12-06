@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import { Fragment, type CSSProperties, type ReactNode } from "react";
 import { Reveal } from "@/components/motion/reveal";
 import { PillLink } from "@/components/ui/pill-link";
 import type { Project } from "@/content/projects";
@@ -46,9 +46,12 @@ export function Chapter({ project, figure, layout }: { project: Project; figure:
             wide && "lg:grid lg:grid-cols-12 lg:gap-x-[var(--gutter)]",
           )}
         >
-          <div className={cn(wide && "lg:col-span-5")}>
+          <div className={cn(wide && "lg:sticky lg:top-28 lg:col-span-5 lg:self-start")}>
             <Reveal as="header" y={18}>
-              <h3 id={`work-${project.id}-title`} className="wide text-display-2 font-medium tracking-[-0.04em] text-fg">
+              <h3
+                id={`work-${project.id}-title`}
+                className={cn("wide font-medium tracking-[-0.04em] text-fg", wide ? "text-display-2" : "text-[clamp(2.1rem,3.5vw,4.6rem)] leading-[0.95]")}
+              >
                 {project.title}
               </h3>
               <p className="mt-5 max-w-[44ch] text-[1.0625rem] leading-relaxed text-fg-muted">{project.description}</p>
@@ -88,10 +91,10 @@ export function Chapter({ project, figure, layout }: { project: Project; figure:
               <h4 className="label text-fg-subtle">Stack</h4>
               <p className="mt-3 font-mono text-[0.8125rem] leading-[1.9] text-fg-muted">
                 {project.stack.map((s, i) => (
-                  <span key={s}>
-                    <span className="text-fg">{s}</span>
-                    {i < project.stack.length - 1 ? <span className="px-2 text-fg-subtle">/</span> : null}
-                  </span>
+                  <Fragment key={s}>
+                    <span className="whitespace-nowrap text-fg">{s}</span>
+                    {i < project.stack.length - 1 ? <span className="text-fg-subtle"> / </span> : null}
+                  </Fragment>
                 ))}
               </p>
             </Reveal>

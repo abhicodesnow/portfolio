@@ -1,5 +1,10 @@
 "use client";
 
+/* eslint-disable react-hooks/immutability --
+   The render loop is imperative by design (react-three-fiber): uniforms, the
+   scene environment, shared refs and the DOM axis annotation are written every
+   frame without re-rendering React. React Compiler is not enabled here. */
+
 import { useFrame, useThree } from "@react-three/fiber";
 import { useEffect, useMemo, useRef, type RefObject } from "react";
 import * as THREE from "three";

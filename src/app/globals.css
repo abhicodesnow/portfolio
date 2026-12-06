@@ -387,3 +387,25 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* FIG. 08 — a slow inference pulse travelling plate to plate */
+@keyframes dwg-pulse {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  6% {
+    opacity: 1;
+  }
+  22% {
+    opacity: 0.5;
+  }
+}
+.dwg-pulse {
+  opacity: 0.75;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dwg-pulse {
+    animation: dwg-pulse 5.5s ease-in-out infinite both;
+  }
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, type Variants } from "motion/react";
-import { Fragment, useEffect, useState } from "react";
+import { Fragment, useState } from "react";
 import { dur, ease, introRemaining, stagger as staggerTokens } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -47,11 +47,9 @@ export function SplitText({
 }: Props) {
   const Tag = as;
   const step = stagger ?? (by === "char" ? staggerTokens.char : staggerTokens.word);
-  const [mountDelay, setMountDelay] = useState<number | null>(null);
-
-  useEffect(() => {
-    if (trigger === "mount") setMountDelay(introRemaining() + delay);
-  }, [trigger, delay]);
+  // For mount reveals: wait out the intro curtain, measured once at hydration
+  // (null while prerendering, so the server markup stays in its hidden state).
+  const [mountDelay] = useState<number | null>(() => (trigger === "mount" && typeof document !== "undefined" ? introRemaining() + delay : null));
 
   const start = trigger === "mount" ? (mountDelay ?? 0) : delay;
 

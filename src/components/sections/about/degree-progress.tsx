@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { useEffect, useState } from "react";
+import { useToday } from "@/lib/hooks";
 import { ease } from "@/lib/motion";
 import { clamp, monthsBetween } from "@/lib/utils";
 
@@ -11,11 +11,7 @@ import { clamp, monthsBetween } from "@/lib/utils";
  */
 export function DegreeProgress({ start, end, startLabel, endLabel }: { start: string; end: string; startLabel: string; endLabel: string }) {
   // Read the clock after hydration only: the page is prerendered once.
-  const [nowIso, setNowIso] = useState<string | null>(null);
-  useEffect(() => {
-    const now = new Date();
-    setNowIso(`${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, "0")}-${String(now.getUTCDate()).padStart(2, "0")}`);
-  }, []);
+  const nowIso = useToday();
   const mounted = nowIso !== null;
   const total = monthsBetween(start, end);
   const done = nowIso ? clamp(monthsBetween(start, nowIso) / total, 0, 1) : 0;

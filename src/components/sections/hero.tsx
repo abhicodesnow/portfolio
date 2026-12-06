@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import Image from "next/image";
 import { motion, useMotionValueEvent, useScroll, useTransform } from "motion/react";
-import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
+import { useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Magnetic } from "@/components/motion/magnetic";
 import { Reveal } from "@/components/motion/reveal";
@@ -12,7 +12,7 @@ import { LATTICE_GRIDS, LAYER_NAMES } from "@/components/art/lattice/geometry";
 import { Crosshair, StatusDot } from "@/components/ui/marks";
 import { PillLink } from "@/components/ui/pill-link";
 import { primarySocials, profile } from "@/content/profile";
-import { useMediaQuery, usePrefersReducedMotion } from "@/lib/hooks";
+import { useMediaQuery, usePrefersReducedMotion, useWebglSupport } from "@/lib/hooks";
 import { introRemaining } from "@/lib/motion";
 import { clamp, cn } from "@/lib/utils";
 
@@ -39,21 +39,10 @@ export function Hero() {
   // Side-by-side composition from 80rem; stacked (sculpture above the name) below.
   const wide = useMediaQuery("(min-width: 80rem)", true);
   const high = useMediaQuery("(min-width: 48rem)", true);
-  const [webgl, setWebgl] = useState<boolean | null>(null);
+  const webgl = useWebglSupport();
   const [ready, setReady] = useState(false);
-  const [startDelay, setStartDelay] = useState(0);
-
-  useEffect(() => {
-    setStartDelay(introRemaining() + 0.1);
-    try {
-      const c = document.createElement("canvas");
-      const ok = Boolean(c.getContext("webgl2") ?? c.getContext("webgl"));
-      const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
-      setWebgl(ok && !saveData);
-    } catch {
-      setWebgl(false);
-    }
-  }, []);
+  // How long the intro curtain still covers the page, read once at hydration.
+  const [startDelay] = useState(() => introRemaining() + 0.1);
 
   const { scrollYProgress } = useScroll({
     target: sectionRef,

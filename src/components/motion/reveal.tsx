@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { useEffect, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { dur, ease, introRemaining } from "@/lib/motion";
 
 const tags = {
@@ -32,11 +32,9 @@ type Props = {
 /** Fades and lifts its content into place the first time it is shown. */
 export function Reveal({ children, as = "div", className, delay = 0, y = 28, amount = 0.25, blur = false, duration = dur.reveal, trigger = "view" }: Props) {
   const Comp = tags[as];
-  const [mountDelay, setMountDelay] = useState<number | null>(null);
-
-  useEffect(() => {
-    if (trigger === "mount") setMountDelay(introRemaining() + delay);
-  }, [trigger, delay]);
+  // For mount reveals: wait out the intro curtain, measured once at hydration
+  // (null while prerendering, so the server markup stays in its hidden state).
+  const [mountDelay] = useState<number | null>(() => (trigger === "mount" && typeof document !== "undefined" ? introRemaining() + delay : null));
 
   const hidden = { opacity: 0, y, filter: blur ? "blur(10px)" : "blur(0px)" };
   const shown = { opacity: 1, y: 0, filter: "blur(0px)" };

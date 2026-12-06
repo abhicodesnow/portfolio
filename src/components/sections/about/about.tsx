@@ -2,7 +2,9 @@ import { Reveal } from "@/components/motion/reveal";
 import { ScrollWordReveal } from "@/components/motion/scroll-word-reveal";
 import { SplitText } from "@/components/motion/split-text";
 import { SectionHeader } from "@/components/ui/section-header";
-import { education } from "@/content/profile";
+import { ArrowLink } from "@/components/ui/arrow-link";
+import { LocalTime } from "@/components/ui/local-time";
+import { education, primarySocials, profile } from "@/content/profile";
 import { formatDate } from "@/content/achievements";
 import { DegreeProgress } from "./degree-progress";
 import { InterestGraph } from "./interest-graph";
@@ -33,6 +35,26 @@ export function About() {
               accentWords={["inside", "build"]}
               className="text-[clamp(1.35rem,1rem+1.1vw,2.05rem)] leading-[1.32] tracking-[-0.012em] text-fg"
             />
+
+            <Reveal y={16} className="mt-12 md:mt-16">
+              <dl className="grid grid-cols-[7.5rem_1fr] gap-y-3 border-t border-line pt-6 text-[0.95rem] sm:grid-cols-[9rem_1fr]">
+                <dt className="label self-center text-fg-subtle">Based in</dt>
+                <dd className="flex flex-wrap items-baseline gap-x-3 text-fg">
+                  {profile.location.city}, {profile.location.country}
+                  <LocalTime className="label text-fg-subtle" />
+                </dd>
+                <dt className="label self-center text-fg-subtle">Practice</dt>
+                <dd className="text-fg">500+ DSA problems · rated rounds on Codeforces &amp; CodeChef</dd>
+                <dt className="label self-center text-fg-subtle">Elsewhere</dt>
+                <dd className="flex flex-wrap gap-x-5 gap-y-1">
+                  {primarySocials.map((s) => (
+                    <ArrowLink key={s.label} href={s.href}>
+                      {s.label}
+                    </ArrowLink>
+                  ))}
+                </dd>
+              </dl>
+            </Reveal>
           </div>
 
           {/* Education as spec sheets */}

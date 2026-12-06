@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 
 /**
  * Media query hook. Returns `serverValue` during SSR and hydration, then the
@@ -36,9 +36,48 @@ export function useFinePointer() {
   return useMediaQuery("(hover: hover) and (pointer: fine)");
 }
 
-/** True once mounted on the client. */
+const noSubscribe = () => () => {};
+
+/** True once hydrated on the client (false during prerender and hydration). */
 export function useMounted() {
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-  return mounted;
+  return useSyncExternalStore(
+    noSubscribe,
+    () => true,
+    () => false,
+  );
+}
+
+function todayIso() {
+  const d = new Date();
+  return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}-${String(d.getUTCDate()).padStart(2, "0")}`;
+}
+
+/**
+ * Today's date (UTC, yyyy-mm-dd), read in the visitor's browser. `null` while
+ * prerendering and hydrating — the page is built once, so the clock must
+ * never be baked into the HTML.
+ */
+export function useToday() {
+  return useSyncExternalStore(noSubscribe, todayIso, () => null);
+}
+
+let webglSupport: boolean | undefined;
+function detectWebgl() {
+  if (webglSupport === undefined) {
+    try {
+      const c = document.createElement("canvas");
+      const gl = c.getContext("webgl2") ?? c.getContext("webgl");
+      const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData === true;
+      webglSupport = Boolean(gl) && !saveData;
+      gl?.getExtension("WEBGL_lose_context")?.loseContext();
+    } catch {
+      webglSupport = false;
+    }
+  }
+  return webglSupport;
+}
+
+/** Whether to run WebGL art: supported and not in Save-Data mode. `null` until hydrated. */
+export function useWebglSupport() {
+  return useSyncExternalStore(noSubscribe, detectWebgl, () => null);
 }

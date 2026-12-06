@@ -60,7 +60,42 @@ export function EditorFigure() {
   const ref = useRef<HTMLDivElement>(null);
   const inView = useInView(ref, { once: true, amount: 0.4 });
   const [fixed, setFixed] = useState(false);
+  const [touched, setTouched] = useState(false);
   const shown = inView ? "show" : "hidden";
+
+  const renderLine = (li: number) => {
+    const line = SOURCE[li];
+    const bug = li === BUG_LINE;
+    const text = bug && fixed ? line.replace("<=", "<") : line;
+    return (
+      <span key={li} className={cn("relative grid grid-cols-[2.75rem_1fr] pr-4", bug && !fixed && inView && "bg-coral/[0.07]", bug && fixed && "bg-codeguard/[0.06]")}>
+        <span className="relative select-none pr-3 text-right text-fg-subtle/70">
+          {bug ? (
+            <motion.span
+              aria-hidden="true"
+              className={cn("absolute left-1.5 top-1/2 size-1.5 -translate-y-1/2 rounded-full", fixed ? "bg-codeguard" : "bg-coral")}
+              initial={{ scale: 0 }}
+              animate={{ scale: inView ? 1 : 0 }}
+              transition={{ delay: touched ? 0 : 1.2, type: "spring", stiffness: 500, damping: 20 }}
+            />
+          ) : null}
+          {li + 1}
+        </span>
+        <span className="whitespace-pre">
+          {bug ? (
+            <BugLine text={text} fixed={fixed} armed={inView} />
+          ) : (
+            tokenize(text).map((tk, k) => (
+              <span key={k} className={tk.c}>
+                {tk.t}
+              </span>
+            ))
+          )}
+          {text === "" ? " " : null}
+        </span>
+      </span>
+    );
+  };
 
   return (
     <figure className="relative">
@@ -93,65 +128,40 @@ export function EditorFigure() {
               transition={{ duration: 1.3, ease: "linear" }}
             />
             <pre className="min-w-max">
-              <code>
-                {SOURCE.map((line, li) => {
-                  const bug = li === BUG_LINE;
-                  const text = bug && fixed ? line.replace("<=", "<") : line;
-                  return (
-                    <span key={li} className={cn("relative grid grid-cols-[2.75rem_1fr] pr-4", bug && !fixed && inView && "bg-coral/[0.07]", bug && fixed && "bg-codeguard/[0.06]")}>
-                      <span className="relative select-none pr-3 text-right text-fg-subtle/70">
-                        {bug ? (
-                          <motion.span
-                            aria-hidden="true"
-                            className={cn("absolute left-1.5 top-1/2 size-1.5 -translate-y-1/2 rounded-full", fixed ? "bg-codeguard" : "bg-coral")}
-                            initial={{ scale: 0 }}
-                            animate={{ scale: inView ? 1 : 0 }}
-                            transition={{ delay: 1.2, type: "spring", stiffness: 500, damping: 20 }}
-                          />
-                        ) : null}
-                        {li + 1}
-                      </span>
-                      <span className="whitespace-pre">
-                        {bug ? (
-                          <BugLine text={text} fixed={fixed} armed={inView} />
-                        ) : (
-                          tokenize(text).map((tk, k) => (
-                            <span key={k} className={tk.c}>
-                              {tk.t}
-                            </span>
-                          ))
-                        )}
-                        {text === "" ? " " : null}
-                      </span>
-                    </span>
-                  );
-                })}
-              </code>
+              <code>{SOURCE.slice(0, BUG_LINE + 1).map((_, li) => renderLine(li))}</code>
             </pre>
 
-            {/* Diagnostic card under line 7 */}
-            <AnimatePresence>
-              {inView && !fixed ? (
+            {/* Inline diagnostic under line 7. Its space is reserved from the
+                start, so revealing it never shifts the code below. */}
+            <AnimatePresence initial={false}>
+              {!fixed ? (
                 <motion.div
                   key="diag"
-                  initial={{ opacity: 0, y: -6 }}
-                  animate={{ opacity: 1, y: 0, transition: { delay: 1.35, duration: 0.5, ease: ease.outExpo } }}
-                  exit={{ opacity: 0, y: -4, transition: { duration: 0.2 } }}
-                  // Positioned in the code's own em, so it sits just below line 7.
-                  className="absolute left-[4.5rem] top-[calc(0.75rem+7*1.75em)] z-20 w-[min(21rem,calc(100%-5rem))]"
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.45, ease: ease.outExpo }}
+                  className="overflow-hidden"
                 >
-                  <div className="rounded-md border border-coral/30 bg-graphite-2/95 p-3 font-sans text-[12px] leading-snug shadow-2xl backdrop-blur sm:text-[13px]">
-                  <p className="label text-coral">Hazard · out-of-bounds read</p>
-                  <p className="mt-1.5 text-fg-muted">
-                    On the last pass <code className="font-mono text-fg">i == n</code>, so <code className="font-mono text-fg">a[i]</code> reads one past the end.
-                  </p>
-                  <p className="mt-1.5 text-fg-muted">
-                    Fix: <code className="font-mono text-codeguard">i &lt; n</code>
-                  </p>
-                  </div>
+                  <motion.div
+                    initial={{ opacity: 0, x: -8 }}
+                    animate={inView ? { opacity: 1, x: 0 } : undefined}
+                    transition={{ delay: touched ? 0.15 : 1.35, duration: 0.5, ease: ease.outExpo }}
+                    className="my-1.5 ml-[2.75rem] mr-4 max-w-[27rem] rounded-r-[4px] border-l-2 border-coral bg-coral/[0.07] px-3 py-2.5 font-sans text-[12px] leading-snug sm:text-[13px]"
+                  >
+                    <p className="label text-coral">Hazard · out-of-bounds read</p>
+                    <p className="mt-1.5 text-fg-muted">
+                      On the last pass <code className="font-mono text-fg">i == n</code>, so <code className="font-mono text-fg">a[i]</code> reads one past the end. Fix:{" "}
+                      <code className="font-mono text-codeguard">i &lt; n</code>
+                    </p>
+                  </motion.div>
                 </motion.div>
               ) : null}
             </AnimatePresence>
+
+            <pre className="min-w-max">
+              <code>{SOURCE.slice(BUG_LINE + 1).map((_, k) => renderLine(BUG_LINE + 1 + k))}</code>
+            </pre>
           </div>
 
           {/* Analysis panel */}
@@ -201,7 +211,10 @@ export function EditorFigure() {
               </p>
               <button
                 type="button"
-                onClick={() => setFixed((f) => !f)}
+                onClick={() => {
+                  setTouched(true);
+                  setFixed((f) => !f);
+                }}
                 className={cn(
                   "mt-4 inline-flex h-9 w-full items-center justify-center gap-2 rounded-full text-[13px] font-medium transition-colors duration-300",
                   fixed ? "border border-line-strong text-fg hover:bg-white/[0.04]" : "bg-codebeacon text-carbon hover:bg-[#ffc56e]",
