@@ -33,7 +33,10 @@
   --color-codeguard: #c9f24d;
 
   /* Fluid type scale */
-  --text-mega: clamp(3.35rem, 11.6vw, 14.5rem);
+  /* Hero name. Capped by the shell's content width (the shell stops at 1760px)
+     so "Kumar Jha" (7.42em) always fits on one line, and by height so the
+     two lines never crowd out of a short viewport. */
+  --text-mega: clamp(3.35rem, min(11.6vw, calc((min(100vw, 1760px) - 2 * var(--margin)) / 7.6), 26svh), 14.5rem);
   --text-mega--line-height: 0.84;
   --text-display-1: clamp(2.45rem, 6.2vw, 7.6rem);
   --text-display-1--line-height: 0.92;
