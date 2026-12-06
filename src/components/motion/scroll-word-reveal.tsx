@@ -11,7 +11,9 @@ import { Fragment, useRef } from "react";
 import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { usePrefersReducedMotion } from "@/lib/hooks";
 
-const REST = 0.16;
+// Unlit words rest at APCA Lc ~30 — the floor for text that should still be
+// readable — so the paragraph can be read before it is lit.
+const REST = 0.44;
 const SPAN = 0.86;
 const WINDOW = 0.14;
 

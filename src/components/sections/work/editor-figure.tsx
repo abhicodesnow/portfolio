@@ -36,7 +36,7 @@ const TY = new Set(["int", "vector", "std"]);
 type Tok = { t: string; c?: string };
 
 function tokenize(line: string): Tok[] {
-  if (line.trimStart().startsWith("//")) return [{ t: line, c: "text-[#5f6873] italic" }];
+  if (line.trimStart().startsWith("//")) return [{ t: line, c: "text-[#858e9a] italic" }];
   if (line.startsWith("#include")) return [{ t: "#include", c: "text-[#c9f24d]" }, { t: line.slice(8), c: "text-[#9fd3a8]" }];
   const out: Tok[] = [];
   for (const m of line.matchAll(/(\s+|[A-Za-z_]\w*|\d+|<=|==|\+\+|[^\sA-Za-z_\d])/g)) {
@@ -101,7 +101,7 @@ export function EditorFigure() {
     <figure className="relative">
       <div
         ref={ref}
-        className="relative overflow-hidden rounded-lg border border-line bg-[#0b0c0f] shadow-[0_40px_80px_-40px_rgba(255,181,71,0.18)]"
+        className="relative overflow-hidden rounded-lg border border-line bg-[#12151b] shadow-[0_40px_80px_-40px_rgba(255,181,71,0.18)]"
       >
         {/* Title bar */}
         <div className="flex items-center justify-between gap-4 border-b border-line bg-graphite-1 px-3 py-2.5 sm:px-4">

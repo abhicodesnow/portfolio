@@ -151,7 +151,7 @@ export function Blueprint() {
 
           {/* Title block */}
           <g className="font-mono uppercase" fill="var(--color-fg-subtle)">
-            <rect x={W - 230} y={H - 82} width="210" height="62" fill="rgba(10,11,13,0.6)" stroke="rgba(214,228,255,0.14)" />
+            <rect x={W - 230} y={H - 82} width="210" height="62" fill="var(--color-carbon)" fillOpacity={0.6} stroke="rgba(214,228,255,0.14)" />
             <path d={`M${W - 230} ${H - 61}h210M${W - 230} ${H - 40}h210M${W - 130} ${H - 40}v20`} stroke="rgba(214,228,255,0.1)" />
             <text x={W - 222} y={H - 68} className="text-[9px] tracking-[0.1em]" fill="var(--color-fg)">
               Fig. 08 · Latent lattice

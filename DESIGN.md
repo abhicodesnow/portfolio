@@ -57,15 +57,15 @@ Dark, graphite, cold light. Accents are light sources, not paint.
 | Token | Value | Use |
 | --- | --- | --- |
 | `--color-void` | `#060708` | deepest surfaces, canvas backdrop, footer |
-| `--color-carbon` | `#0A0B0D` | page background |
-| `--color-graphite-1` | `#101216` | raised sections |
-| `--color-graphite-2` | `#161A1F` | panels, windows |
-| `--color-graphite-3` | `#1E232A` | hover, strong separators |
+| `--color-carbon` | `#1B232A` | page background — the hero's tone; each section shifts it (see below) |
+| `--color-graphite-1` | carbon + 5% `#DFE6F5` (oklab) | raised sections — lifts of the page tone, so cards take each section's tint |
+| `--color-graphite-2` | carbon + 8.5% `#DFE6F5` | panels, windows |
+| `--color-graphite-3` | carbon + 12% `#DFE6F5` | hover, strong separators |
 | `--color-line` | `rgb(214 228 255 / 0.08)` | technical grid lines, borders |
 | `--color-line-strong` | `rgb(214 228 255 / 0.16)` | emphasised borders |
-| `--color-fg` | `#ECEEF1` | primary text (≈17:1 on carbon) |
-| `--color-fg-muted` | `#A3AAB4` | secondary text (≈8:1) |
-| `--color-fg-subtle` | `#868E99` | meta labels only (≥4.5:1 on every surface) |
+| `--color-fg` | `#ECEEF1` | primary text — APCA Lc ≈ 94 on the page tone |
+| `--color-fg-muted` | fg at 88% (`rgb(236 238 241 / 0.88)`) | body copy, secondary text — Lc ≈ 79, never below 75 |
+| `--color-fg-subtle` | fg at 75% (`rgb(236 238 241 / 0.75)`) | labels, meta, captions — Lc ≈ 63, never below 60 |
 | `--color-ice` | `#8AD8FF` | primary accent — icy cyan light |
 | `--color-volt` | `#3E8BFF` | electric blue — depth, lighting |
 | `--color-lime` | `#D2FF4C` | acid lime — status/verified, used sparingly |
@@ -74,7 +74,32 @@ Dark, graphite, cold light. Accents are light sources, not paint.
 | `--color-paper` | `#F2EFE8` | PresentAI slide surfaces |
 
 Project accents: PresentAI `#7AA2FF`, CodeBeacon `#FFB547`, CodeGuard `#C9F24D`.
-No purple gradients, no neon text-shadows, glass only on the floating nav.
+No purple gradient fills, no neon text-shadows, glass only on the floating nav;
+violet and orchid appear only as soft ambient light.
+
+**Section ambience.** The page tone follows the section in view: each
+section — and, inside Work, each project — has its own tone and two soft
+lights, walking the colour wheel so neighbouring sections never share a
+hue: hero blue, About violet, Work cyan, PresentAI periwinkle, CodeBeacon
+amber, CodeGuard lime (the only green), Stack orchid, Achievements coral,
+Journey aqua, Contact electric blue. They crossfade over 1.6s as the nav
+changes section while the lights drift to new positions; under reduced
+motion the change is instant and nothing moves. All tones sit at the same
+lightness, and every text tier keeps its contrast target at the brightest
+point of every light and on every card. Values live in `globals.css` under
+"Section ambience".
+
+**Text tiers.** One ink at three emphasis levels, sized by perceived
+contrast rather than WCAG 2 ratios, which overstate how well light text
+reads on dark grounds: the greys passed 4.5:1 and still looked dim. Measured
+with APCA (the WCAG 3 draft model), the tiers sit at Lc ≈ 94 / 79 / 63,
+evenly spaced so each step reads as one step: body copy clears APCA's Lc 75
+floor for body text, labels clear Lc 60 for other readable text. The two
+lower tiers are translucent, so on an amber section they turn faintly warm
+and on a cyan one faintly cool, instead of sitting on top as a fixed
+blue-grey. Words waiting to be lit by the About reveal rest at Lc ≈ 30, the
+floor for text that should still be readable. Syntax colours in the code
+figures follow the same idea: comments are the dimmest token at Lc ≈ 40.
 
 ## 4. Typography
 
@@ -132,7 +157,8 @@ and pinning are disabled, the 3D scene is replaced by its still render.
 * All other art is SVG / DOM / Canvas2D.
 * Route is fully static (`ensureStatic = 'navigation'`).
 * Semantic landmarks, one `h1`, skip link, `aria` labels on icon links,
-  contrast ≥ 4.5:1 for text, 44px touch targets.
+  contrast ≥ 4.5:1 for text (WCAG 2) and the APCA tier targets above, 44px
+  touch targets.
 
 ## 9. Data integrity
 

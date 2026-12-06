@@ -7,17 +7,23 @@
 @theme {
   /* Surfaces */
   --color-void: #060708;
-  --color-carbon: #0a0b0d;
-  --color-graphite-1: #101216;
-  --color-graphite-2: #161a1f;
-  --color-graphite-3: #1e232a;
+  --color-carbon: #1b232a; /* page tone — shifts per section, see "Section ambience" */
+  /* Raised surfaces are lifts of the page tone, so cards take each section's tint. */
+  --color-graphite-1: color-mix(in oklab, var(--color-carbon) 95%, #dfe6f5);
+  --color-graphite-2: color-mix(in oklab, var(--color-carbon) 91.5%, #dfe6f5);
+  --color-graphite-3: color-mix(in oklab, var(--color-carbon) 88%, #dfe6f5);
   --color-line: rgb(214 228 255 / 0.08);
   --color-line-strong: rgb(214 228 255 / 0.16);
 
-  /* Text */
+  /* Text — one ink at three emphasis levels, spaced evenly in perceived
+     contrast (APCA Lc on the page tone: ~94 / 79 / 63). The lower tiers are
+     translucent, so they take on each section's tint instead of sitting on
+     it as a fixed cool grey. Muted (body copy) stays at Lc 75 or more, and
+     subtle (labels, meta) at Lc 60 or more, on every page tone, light peak
+     and card. */
   --color-fg: #eceef1;
-  --color-fg-muted: #a3aab4;
-  --color-fg-subtle: #868e99;
+  --color-fg-muted: rgb(236 238 241 / 0.88);
+  --color-fg-subtle: rgb(236 238 241 / 0.75);
 
   /* Light sources */
   --color-ice: #8ad8ff;
@@ -86,13 +92,20 @@
     background: var(--color-carbon);
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
-    /* Anything scrolled into view (keyboard focus included) clears the fixed nav. */
-    scroll-padding-top: calc(var(--nav-h) + 1rem);
   }
 
-  /* Section anchors still land flush, with their own top padding under the nav. */
+  /* Controls reached with the keyboard scroll clear of the fixed nav.
+     Deliberately scroll-margin on the controls, not scroll-padding on html:
+     Motion runs the hero's scroll-linked fades on native view timelines,
+     whose inset defaults to the page's scroll-padding, so padding there
+     would start the hero part-faded. */
+  :where(a[href], button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])) {
+    scroll-margin-block: calc(var(--nav-h) + 1rem) 1rem;
+  }
+
+  /* Section anchors land flush, with their own top padding under the nav. */
   main > section[id] {
-    scroll-margin-top: calc(0.5rem - var(--nav-h));
+    scroll-margin-top: 1.5rem;
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -211,6 +224,189 @@
 /* ==========================================================================
    Atmosphere — grain, page grid
    ========================================================================== */
+
+/* ==========================================================================
+   Section ambience
+   The page tone follows the section in view. <Ambient> (layout/ambient.tsx)
+   writes html[data-ambient] from the same middle band the nav uses; each
+   zone sets the page colour and two soft lights, and they crossfade to the
+   next zone while the lights drift to new positions. Every opaque patch on
+   the page is painted with --color-carbon, so nothing seams mid-transition.
+   Reduced motion: the change is instant and the lights stay put.
+   Text tiers keep their contrast targets at each light's peak (see Text).
+   ========================================================================== */
+
+@property --color-carbon {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #1b232a;
+}
+@property --amb-a {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --amb-b {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+@property --amb-ax {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 84%;
+}
+@property --amb-ay {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 8%;
+}
+@property --amb-bx {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 10%;
+}
+@property --amb-by {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 92%;
+}
+
+@layer base {
+  /* Hero ("top") is the default: blue slate, electric-blue light. */
+  html {
+    --amb-a: rgb(62 139 255 / 0.13);
+    --amb-b: rgb(138 216 255 / 0.05);
+    transition-property: --color-carbon, --amb-a, --amb-b, --amb-ax, --amb-ay, --amb-bx, --amb-by;
+    transition-duration: 1.6s;
+    transition-timing-function: var(--ease-out-quart);
+  }
+
+  /* Page tone · light A · light B — one hue per zone, walking the colour
+     wheel so neighbouring sections never share one. */
+  html[data-ambient="about"] {
+    /* violet */
+    --color-carbon: #23212d;
+    --amb-a: rgb(150 128 255 / 0.13);
+    --amb-b: rgb(138 216 255 / 0.05);
+  }
+  html[data-ambient="work"] {
+    /* cyan */
+    --color-carbon: #17242a;
+    --amb-a: rgb(110 210 255 / 0.11);
+    --amb-b: rgb(150 128 255 / 0.06);
+  }
+  html[data-ambient="presentai"] {
+    /* periwinkle */
+    --color-carbon: #1d222e;
+    --amb-a: rgb(122 162 255 / 0.14);
+    --amb-b: rgb(150 128 255 / 0.06);
+  }
+  html[data-ambient="codebeacon"] {
+    /* amber */
+    --color-carbon: #2b2016;
+    --amb-a: rgb(255 181 71 / 0.11);
+    --amb-b: rgb(255 107 94 / 0.05);
+  }
+  html[data-ambient="codeguard"] {
+    /* lime */
+    --color-carbon: #212417;
+    --amb-a: rgb(201 242 77 / 0.09);
+    --amb-b: rgb(110 210 255 / 0.05);
+  }
+  html[data-ambient="stack"] {
+    /* orchid */
+    --color-carbon: #281f2a;
+    --amb-a: rgb(220 120 255 / 0.11);
+    --amb-b: rgb(138 216 255 / 0.05);
+  }
+  html[data-ambient="achievements"] {
+    /* coral */
+    --color-carbon: #2e1e1c;
+    --amb-a: rgb(255 120 100 / 0.12);
+    --amb-b: rgb(255 181 71 / 0.05);
+  }
+  html[data-ambient="journey"] {
+    /* aqua */
+    --color-carbon: #152528;
+    --amb-a: rgb(60 200 230 / 0.11);
+    --amb-b: rgb(150 128 255 / 0.05);
+  }
+  html[data-ambient="contact"] {
+    /* electric blue */
+    --color-carbon: #1b222e;
+    --amb-a: rgb(62 139 255 / 0.15);
+    --amb-b: rgb(138 216 255 / 0.06);
+  }
+
+  /* Where the lights sit (they drift between sections) */
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-ambient="about"] {
+      --amb-ax: 12%;
+      --amb-ay: 14%;
+      --amb-bx: 90%;
+      --amb-by: 88%;
+    }
+    html[data-ambient="work"] {
+      --amb-ax: 88%;
+      --amb-ay: 12%;
+      --amb-bx: 8%;
+      --amb-by: 90%;
+    }
+    html[data-ambient="presentai"] {
+      --amb-ax: 84%;
+      --amb-ay: 30%;
+      --amb-bx: 6%;
+      --amb-by: 80%;
+    }
+    html[data-ambient="codebeacon"] {
+      --amb-ax: 14%;
+      --amb-ay: 26%;
+      --amb-bx: 92%;
+      --amb-by: 86%;
+    }
+    html[data-ambient="codeguard"] {
+      --amb-ax: 84%;
+      --amb-ay: 22%;
+      --amb-bx: 10%;
+      --amb-by: 86%;
+    }
+    html[data-ambient="stack"] {
+      --amb-ax: 6%;
+      --amb-ay: 10%;
+      --amb-bx: 96%;
+      --amb-by: 96%;
+    }
+    html[data-ambient="achievements"] {
+      --amb-ax: 20%;
+      --amb-ay: 24%;
+      --amb-bx: 88%;
+      --amb-by: 88%;
+    }
+    html[data-ambient="journey"] {
+      --amb-ax: 80%;
+      --amb-ay: 18%;
+      --amb-bx: 14%;
+      --amb-by: 88%;
+    }
+    html[data-ambient="contact"] {
+      --amb-ax: 18%;
+      --amb-ay: 10%;
+      --amb-bx: 86%;
+      --amb-by: 32%;
+    }
+  }
+}
+
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(62% 58% at var(--amb-ax) var(--amb-ay), var(--amb-a), transparent 72%),
+    radial-gradient(56% 52% at var(--amb-bx) var(--amb-by), var(--amb-b), transparent 72%);
+}
 
 .grain {
   position: fixed;

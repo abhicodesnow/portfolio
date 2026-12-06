@@ -29,17 +29,31 @@ export function SkillMatrix() {
   const [stuck, setStuck] = useState(false);
 
   // Once the header sticks below the nav, extend its backdrop up to the top
-  // edge so rows never show between the nav and the header.
+  // edge so rows never show between the nav and the header. Measured on
+  // scroll rather than with an IntersectionObserver: an instant jump (an
+  // index link under reduced motion) can carry the sentinel straight past
+  // the viewport without it ever intersecting, so no observer would fire.
   useEffect(() => {
     const el = sentinel.current;
     if (!el) return;
     const root = getComputedStyle(document.documentElement);
     const navH = (parseFloat(root.getPropertyValue("--nav-h")) || 4.5) * (parseFloat(root.fontSize) || 16);
-    const io = new IntersectionObserver(([e]) => setStuck(!e.isIntersecting && e.boundingClientRect.top < navH + 1), {
-      rootMargin: `-${Math.round(navH) + 1}px 0px 0px 0px`,
-    });
-    io.observe(el);
-    return () => io.disconnect();
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
+      setStuck(el.getBoundingClientRect().top < navH + 1);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(measure);
+    };
+    schedule();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      cancelAnimationFrame(frame);
+    };
   }, []);
 
   // Scrollspy for the group index.
@@ -156,7 +170,7 @@ export function SkillMatrix() {
           </thead>
 
           {grouped.map((g) => (
-            <tbody key={g.id} id={`stack-${g.id}`} className="scroll-mt-24">
+            <tbody key={g.id} id={`stack-${g.id}`} className="scroll-mt-[calc(var(--nav-h)+7rem)]">
               <tr>
                 <th scope="rowgroup" colSpan={5} className="pb-2 pt-8 text-left font-normal">
                   <span className="label text-ice">{g.code}</span>

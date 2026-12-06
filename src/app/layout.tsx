@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Geist, Geist_Mono } from "next/font/google";
+import { Ambient } from "@/components/layout/ambient";
 import { CursorFollower } from "@/components/layout/cursor-follower";
 import { Grain, IntroCurtain, PageGrid } from "@/components/layout/atmosphere";
 import { MotionProvider } from "@/components/layout/motion-provider";
@@ -68,7 +69,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0a0b0d",
+  themeColor: "#1b232a",
   colorScheme: "dark",
 };
 
@@ -89,6 +90,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </noscript>
         <MotionProvider>
           <IntroCurtain />
+          <Ambient />
           <PageGrid />
           <SiteNav />
           {children}

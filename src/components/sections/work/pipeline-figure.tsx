@@ -59,7 +59,7 @@ const tone: Record<Tok[1], string> = {
 
 function Code({ lines, title, note, delay, inView }: { lines: Tok[][]; title: string; note: string; delay: number; inView: boolean }) {
   return (
-    <div className="min-w-0 rounded-md border border-line bg-[#0b0c0f]">
+    <div className="min-w-0 rounded-md border border-line bg-[#12151b]">
       <div className="flex items-center justify-between border-b border-line px-3 py-2">
         <span className="font-mono text-[11px] text-fg">{title}</span>
         <span className="label text-[10px] text-fg-subtle">{note}</span>

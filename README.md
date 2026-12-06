@@ -5,6 +5,8 @@ like a technical monograph — numbered chapters, figure captions and original
 computational artwork, led by a WebGL “latent lattice” that unfolds into a
 diagram as you scroll.
 
+**Live:** https://portfolio-nine-xi-xsebrob4cw.vercel.app/
+
 Design rationale, tokens and motion rules live in [`DESIGN.md`](./DESIGN.md).
 
 ## Stack
@@ -53,7 +55,18 @@ npm run lint
 
 | Variable | Purpose |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Canonical origin, e.g. `https://example.com` — used for metadata, Open Graph URLs, `robots.txt` and `sitemap.xml`. On Vercel the production domain is used automatically when this is unset; elsewhere it falls back to `http://localhost:3000`. |
+| `NEXT_PUBLIC_SITE_URL` | Canonical origin, e.g. `https://portfolio-nine-xi-xsebrob4cw.vercel.app` — used for metadata, Open Graph URLs, `robots.txt` and `sitemap.xml`. On Vercel the project's production domain is used automatically when this is unset; elsewhere it falls back to `http://localhost:3000`. |
+
+## Deployment
+
+The site is live on Vercel at
+**https://portfolio-nine-xi-xsebrob4cw.vercel.app/**.
+
+Vercel detects Next.js on its own, so no build settings are needed: the
+build command is `next build` and the whole page is served as static
+content. If you add a custom domain, set `NEXT_PUBLIC_SITE_URL` to it in the
+project's environment variables (Settings → Environment Variables) and
+redeploy, so link previews and the sitemap point at the new address.
 
 ## Editing content
 
@@ -88,6 +101,10 @@ never claims live numbers.
   hero (1200 × 630). Re-capture it if the hero changes.
 - **Reduced motion.** Everything renders in its final, readable state: no
   pinning, parallax, counters or travelling packets.
+- **Section ambience.** The background tone changes with the section in
+  view (and with each project inside Work), crossfading as the nav updates.
+  Tones and light positions are in `src/app/globals.css` under "Section
+  ambience"; the observer is `src/components/layout/ambient.tsx`.
 
 ## Structure
 
@@ -96,7 +113,7 @@ src/
   app/                 layout, page, metadata files (icons, OG image, robots, sitemap)
   components/
     art/lattice/       WebGL hero: geometry, scene, canvas
-    layout/            navigation, footer, atmosphere (grid, grain, intro), cursor
+    layout/            navigation, footer, section ambience, atmosphere (grid, grain, intro), cursor
     motion/            reveal, split text, scroll word reveal, counter, magnetic, parallax
     sections/          hero, about, work, stack, achievements, journey, contact
     ui/                links, section header, marks, local time
