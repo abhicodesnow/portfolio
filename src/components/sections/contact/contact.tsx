@@ -48,7 +48,7 @@ export function Contact() {
             </Reveal>
           </div>
 
-          <Reveal y={24} className="col-span-full md:col-span-8 md:col-start-3 lg:col-span-5 lg:col-start-8">
+          <Reveal y={24} className="col-span-full md:col-span-6 md:col-start-2 lg:col-span-5 lg:col-start-8">
             <Blueprint />
           </Reveal>
         </div>

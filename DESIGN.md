@@ -20,21 +20,35 @@ captions (`FIG. 01`), registration marks, coordinates and annotations. Inside
 that editorial frame sit **original computational artworks** — each one is an
 honest explanation of the thing it illustrates, not decoration.
 
-* **Hero — FIG.01 “Latent Lattice”.** A WebGL sculpture: seven stacked layers of
-  metallic nodes, twisted into a spindle, wired by filaments that carry pulses
-  of light (a neural network built as architecture). Pointer tilts it and
-  activates nearby nodes; click/tap sends an *inference wave* through it;
-  scrolling performs an **exploded-view** (layers separate like an axonometric
-  drawing).
+* **Hero — FIG.01 “Latent Lattice”.** A WebGL sculpture: seven node-plates
+  narrowing into a latent bottleneck and widening again (an autoencoder built
+  as architecture), wired by filaments that carry pulses of light. The pointer
+  tilts it; click/tap sends an *inference wave* through it. On wide screens the
+  section pins and scrolling **unfolds** the sculpture into a horizontal
+  input → latent → output diagram with a measured layer axis (FIG.01b). Below
+  80rem it stacks above the name; under reduced motion, without WebGL or with
+  Save-Data, a still render of the same scene stands in.
+* **About — FIG.02 “Interest graph”.** Seven interests on a ring; the chords a
+  shipped project exercises carry its name. List and graph share one highlight
+  state (hover/focus previews, click pins).
 * **Work** — three distinct art directions inside one system:
-  * *PresentAI* → prompt-to-deck composition, slides fanning out in 3D space.
-  * *CodeBeacon* → a product-grade editor with real diagnostics on a real bug,
-    complexity readouts and a one-click fix diff.
-  * *CodeGuard-AI* → a distributed pipeline diagram with flowing packets, a
-    fingerprint-matching explainer (AST normalisation → winnowing), and a
-    forensic similarity graph.
-* **Contact — FIG.07 “Blueprint”.** The hero sculpture returns as an
-  orthographic engineering drawing: every system starts as a drawing.
+  * *PresentAI* (FIG.03) → one prompt, five generated slides fanning out with
+    scroll.
+  * *CodeBeacon* (FIG.04) → a product-grade editor on a real off-by-one bug:
+    inline diagnostic, complexity readouts, and a one-click fix you can toggle.
+    Illustrative — nothing executes.
+  * *CodeGuard-AI* (FIG.05) → the six-stage event-driven pipeline with flowing
+    packets, and a fingerprint explainer (renamed code → same normalised AST →
+    same winnowed hashes).
+* **Stack — Tab.01.** Tools × projects matrix instead of a badge wall: filled
+  mark = built with, ring = runs in the sandbox; no self-rating.
+* **Achievements — FIG.06.** Codeforces max rating placed on the public rank
+  ladder; CodeChef global rank; the 500-problem run as a month span.
+* **Journey — FIG.07.** A proportional timeline 2022 → 2028 with a client-side
+  “now” marker; undated projects drawn as a span, never as invented pins.
+* **Contact — FIG.08 “Blueprint”.** The hero lattice returns as an exploded
+  axonometric engineering drawing computed from the same geometry at build
+  time: every system starts as a drawing.
 
 ## 3. Colour
 

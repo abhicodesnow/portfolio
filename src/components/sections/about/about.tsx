@@ -16,7 +16,7 @@ const month = (iso: string) => formatDate(iso, { month: "short", year: "numeric"
 
 export function About() {
   return (
-    <section id="about" aria-labelledby="about-title" className="relative scroll-mt-0 pt-[calc(var(--section-y)*0.8)] pb-[var(--section-y)]">
+    <section id="about" aria-labelledby="about-title" className="relative pt-[calc(var(--section-y)*0.8)] pb-[var(--section-y)]">
       <div className="shell">
         <SectionHeader index="01" label="About" meta="Profile · Education · Interests" />
 

@@ -156,7 +156,7 @@ export function SkillMatrix() {
           </thead>
 
           {grouped.map((g) => (
-            <tbody key={g.id} id={`stack-${g.id}`} className="scroll-mt-40">
+            <tbody key={g.id} id={`stack-${g.id}`} className="scroll-mt-24">
               <tr>
                 <th scope="rowgroup" colSpan={5} className="pb-2 pt-8 text-left font-normal">
                   <span className="label text-ice">{g.code}</span>

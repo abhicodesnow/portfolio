@@ -6,12 +6,34 @@ import { Hero } from "@/components/sections/hero";
 import { Journey } from "@/components/sections/journey/journey";
 import { Stack } from "@/components/sections/stack/stack";
 import { Work } from "@/components/sections/work/work";
+import { education, profile, socials } from "@/content/profile";
+import { siteUrl } from "@/lib/site";
 
 export const ensureStatic = "navigation";
+
+/** schema.org Person — facts from the resume only; no phone number. */
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  url: `${siteUrl}/`,
+  email: `mailto:${profile.email}`,
+  description: profile.summary,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: profile.location.city,
+    addressRegion: profile.location.region,
+    addressCountry: "IN",
+  },
+  affiliation: { "@type": "CollegeOrUniversity", name: education[0].institution },
+  knowsAbout: ["Artificial intelligence", "Machine learning", "Distributed systems", "Developer tools", "Full-stack engineering", "Algorithms"],
+  sameAs: socials.map((s) => s.href),
+};
 
 export default function Page() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c") }} />
       <main id="main" className="relative z-10">
         <Hero />
         <About />

@@ -15,7 +15,7 @@ export function Chapter({ project, figure, layout }: { project: Project; figure:
     <article
       id={`work-${project.id}`}
       aria-labelledby={`work-${project.id}-title`}
-      className="relative scroll-mt-24 border-t border-line-strong pt-6"
+      className="relative scroll-mt-8 border-t border-line-strong pt-6"
       style={{ "--accent": project.accent } as CSSProperties}
     >
       {/* Running head */}

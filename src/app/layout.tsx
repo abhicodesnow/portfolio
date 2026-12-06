@@ -6,6 +6,7 @@ import { MotionProvider } from "@/components/layout/motion-provider";
 import { SiteNav } from "@/components/layout/site-nav";
 import { InlineScript } from "@/components/ui/inline-script";
 import { profile } from "@/content/profile";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 const archivo = Archivo({
@@ -27,7 +28,6 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 const title = `${profile.name} — Building intelligence, engineering possibilities`;
 
 export const metadata: Metadata = {

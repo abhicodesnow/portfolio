@@ -19,7 +19,7 @@ export function SiteFooter() {
             <p className="max-w-[34ch] text-[0.95rem] leading-relaxed text-fg-muted">{profile.summary}</p>
           </div>
 
-          <nav aria-label="Footer" className="col-span-6 md:col-span-4 lg:col-span-2 lg:col-start-7">
+          <nav aria-label="Footer" className="col-span-2 md:col-span-4 lg:col-span-2 lg:col-start-7">
             <p className="label text-fg-subtle">Index</p>
             <ul className="mt-4 space-y-2.5">
               {navItems.map((item) => (
@@ -33,7 +33,7 @@ export function SiteFooter() {
             </ul>
           </nav>
 
-          <div className="col-span-6 md:col-span-4 lg:col-span-2">
+          <div className="col-span-2 md:col-span-4 lg:col-span-2">
             <p className="label text-fg-subtle">Elsewhere</p>
             <ul className="mt-4 space-y-2.5">
               {socials.map((s) => (
@@ -51,7 +51,7 @@ export function SiteFooter() {
             </ul>
           </div>
 
-          <div className="col-span-full md:col-span-4 lg:col-span-2">
+          <div className="col-span-full lg:col-span-2">
             <p className="label text-fg-subtle">Colophon</p>
             <p className="mt-4 text-[0.875rem] leading-relaxed text-fg-muted">
               Set in Archivo and Geist. Built with Next.js, React Three Fiber and Motion. No trackers, no cookies.

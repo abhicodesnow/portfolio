@@ -69,7 +69,7 @@ export function Achievements() {
           </Reveal>
 
           {/* CodeChef */}
-          <Reveal as="article" delay={0.06} className="col-span-full flex flex-col rounded-lg border border-line bg-graphite-1/60 p-6 sm:p-8 md:col-span-6 lg:col-span-5">
+          <Reveal as="article" delay={0.06} className="col-span-full flex flex-col rounded-lg border border-line bg-graphite-1/60 p-6 sm:p-8 md:col-span-4 lg:col-span-5">
             <header className="label flex flex-wrap items-baseline justify-between gap-3 text-fg-subtle">
               <span>
                 <span className="text-ice">A.02</span> · {codechef.platform}
@@ -91,7 +91,7 @@ export function Achievements() {
           </Reveal>
 
           {/* TakeUForward */}
-          <Reveal as="article" delay={0.12} className="col-span-full flex flex-col rounded-lg border border-line bg-graphite-1/60 p-6 sm:p-8 md:col-span-6 lg:col-span-5">
+          <Reveal as="article" delay={0.12} className="col-span-full flex flex-col rounded-lg border border-line bg-graphite-1/60 p-6 sm:p-8 md:col-span-4 lg:col-span-5">
             <header className="label flex flex-wrap items-baseline justify-between gap-3 text-fg-subtle">
               <span>
                 <span className="text-ice">A.03</span> · {takeuforward.platform}

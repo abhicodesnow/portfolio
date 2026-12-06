@@ -83,7 +83,13 @@
     background: var(--color-carbon);
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
-    scroll-padding-top: 1.5rem;
+    /* Anything scrolled into view (keyboard focus included) clears the fixed nav. */
+    scroll-padding-top: calc(var(--nav-h) + 1rem);
+  }
+
+  /* Section anchors still land flush, with their own top padding under the nav. */
+  main > section[id] {
+    scroll-margin-top: calc(0.5rem - var(--nav-h));
   }
 
   @media (prefers-reduced-motion: no-preference) {
