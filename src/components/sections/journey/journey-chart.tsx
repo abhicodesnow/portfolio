@@ -192,10 +192,6 @@ export function JourneyChart() {
           ) : null}
         </div>
       </div>
-      <figcaption className="label mt-4 flex flex-wrap justify-between gap-4 text-fg-subtle">
-        <span>Fig. 07 — Journey, to scale · {formatDate(journeyStart, { year: "numeric" })} — {formatDate(journeyEnd, { year: "numeric" })}</span>
-        <span>Projects carry no dates on the resume — drawn as a span, not pins</span>
-      </figcaption>
     </figure>
   );
 }

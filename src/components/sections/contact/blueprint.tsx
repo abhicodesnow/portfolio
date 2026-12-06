@@ -86,9 +86,6 @@ export function Blueprint() {
           ].map(([x, y]) => (
             <path key={`${x}-${y}`} d={`M${x - 6} ${y}h12M${x} ${y - 6}v12`} stroke="rgba(214,228,255,0.4)" />
           ))}
-          <text x="26" y="38" className="font-mono text-[10px] uppercase tracking-[0.1em]" fill="var(--color-fg-subtle)">
-            Dwg. 08 — Latent lattice · exploded axonometric
-          </text>
 
           {/* Edges */}
           <motion.path
@@ -148,24 +145,6 @@ export function Blueprint() {
           >
             Flow · input → output
           </text>
-
-          {/* Title block */}
-          <g className="font-mono uppercase" fill="var(--color-fg-subtle)">
-            <rect x={W - 230} y={H - 82} width="210" height="62" fill="var(--color-carbon)" fillOpacity={0.6} stroke="rgba(214,228,255,0.14)" />
-            <path d={`M${W - 230} ${H - 61}h210M${W - 230} ${H - 40}h210M${W - 130} ${H - 40}v20`} stroke="rgba(214,228,255,0.1)" />
-            <text x={W - 222} y={H - 68} className="text-[9px] tracking-[0.1em]" fill="var(--color-fg)">
-              Fig. 08 · Latent lattice
-            </text>
-            <text x={W - 222} y={H - 47} className="text-[9px] tracking-[0.1em]">
-              {data.layers.length} plates · {data.nodes.length} nodes · {data.edges.length} edges
-            </text>
-            <text x={W - 222} y={H - 26} className="text-[9px] tracking-[0.1em]">
-              Drawn by AKJ
-            </text>
-            <text x={W - 122} y={H - 26} className="text-[9px] tracking-[0.1em]">
-              Seed 1729
-            </text>
-          </g>
         </svg>
       </div>
     </figure>

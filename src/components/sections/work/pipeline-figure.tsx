@@ -185,11 +185,6 @@ export function PipelineFigure() {
           </motion.div>
         </div>
       </div>
-
-      <figcaption className="label mt-3 flex justify-between gap-4 text-fg-subtle">
-        <span>Fig. 05 — Six stages, one verdict</span>
-        <span>Architecture per the project; hashes illustrative</span>
-      </figcaption>
     </figure>
   );
 }

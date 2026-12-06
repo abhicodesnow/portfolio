@@ -15,7 +15,7 @@ export function Contact() {
         className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[70%] bg-[radial-gradient(55%_60%_at_70%_100%,rgba(62,139,255,0.12),transparent_70%)]"
       />
       <div className="shell">
-        <SectionHeader index="06" label="Contact" meta={`${profile.location.city}, ${profile.location.country} · ${profile.location.timeZoneLabel}`} />
+        <SectionHeader index="06" label="Contact" />
 
         <div className="site-grid mt-12 gap-y-16 md:mt-16">
           <div className="col-span-full flex flex-col lg:col-span-7">

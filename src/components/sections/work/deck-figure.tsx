@@ -181,10 +181,6 @@ export function DeckFigure() {
           </Slide>
         </div>
       </div>
-      <figcaption className="label mt-3 flex justify-between gap-4 text-fg-subtle">
-        <span>Fig. 03 — One prompt, one deck</span>
-        <span>Illustrative output</span>
-      </figcaption>
     </figure>
   );
 }

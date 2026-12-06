@@ -179,9 +179,6 @@ export function InterestGraph() {
             );
           })}
         </svg>
-        <figcaption className="label mt-3 text-fg-subtle">
-          Fig. 02 — Interest graph · 7 nodes, {edges.length} edges · named chords are shipped projects
-        </figcaption>
       </figure>
 
       {/* List */}

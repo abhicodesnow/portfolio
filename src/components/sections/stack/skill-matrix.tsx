@@ -221,7 +221,6 @@ export function SkillMatrix() {
           <span>Core · on the skills list</span>
           <span>Proj · used in a project</span>
         </div>
-        <p className="label mt-6 text-fg-subtle">Tab. 01 — The working set · marks follow the resume, nothing is self-rated</p>
       </div>
     </div>
   );

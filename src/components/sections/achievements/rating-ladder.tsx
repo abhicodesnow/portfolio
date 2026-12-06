@@ -75,7 +75,6 @@ export function RatingLadder({ rating }: { rating: number }) {
           })}
         </div>
       </div>
-      <figcaption className="label mt-6 text-fg-subtle">Fig. 06 — Max rating on the public rank ladder</figcaption>
     </figure>
   );
 }

@@ -65,8 +65,6 @@ export function Hero() {
   const frameBottom = useTransform(unfold, [0, 1], ["14%", "38%"]);
   const frameLeft = useTransform(unfold, [0, 1], ["46%", "10%"]);
   const frameRight = useTransform(unfold, [0, 1], ["4%", "10%"]);
-  const captionA = useTransform(unfold, [0.1, 0.35], [1, 0]);
-  const captionB = useTransform(unfold, [0.45, 0.8], [0, 1]);
 
   const live = webgl === true && !reduce;
   const poster = webgl === false || (webgl !== null && reduce);
@@ -162,7 +160,7 @@ export function Hero() {
           ) : null}
         </div>
 
-        {/* Figure frame + caption (wide layout) */}
+        {/* Figure frame (wide layout) */}
         <motion.div
           aria-hidden="true"
           style={{ top: frameTop, bottom: frameBottom, left: frameLeft, right: frameRight }}
@@ -172,14 +170,6 @@ export function Hero() {
           <Crosshair className="absolute -right-1.5 -top-1.5 text-fg-subtle/60" />
           <Crosshair className="absolute -bottom-1.5 -left-1.5 text-fg-subtle/60" />
           <Crosshair className="absolute -bottom-1.5 -right-1.5 text-fg-subtle/60" />
-          <div className="label absolute -top-7 right-0 text-right text-fg-subtle">
-            <motion.span style={{ opacity: captionA }} className="block motion-reduce:!opacity-100">
-              Fig. 01 — Latent lattice · {live ? "click to run inference" : "7 plates · 348 nodes"}
-            </motion.span>
-            <motion.span style={{ opacity: captionB }} className="absolute right-0 top-0 block whitespace-nowrap motion-reduce:hidden">
-              Fig. 01b — Unfolded · input → latent → output
-            </motion.span>
-          </div>
         </motion.div>
 
         {/* Copy. The layer itself lets pointer events through to the stage. */}
