@@ -1,0 +1,389 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Design tokens — see DESIGN.md for rationale
+   ========================================================================== */
+
+@theme {
+  /* Surfaces */
+  --color-void: #060708;
+  --color-carbon: #0a0b0d;
+  --color-graphite-1: #101216;
+  --color-graphite-2: #161a1f;
+  --color-graphite-3: #1e232a;
+  --color-line: rgb(214 228 255 / 0.08);
+  --color-line-strong: rgb(214 228 255 / 0.16);
+
+  /* Text */
+  --color-fg: #eceef1;
+  --color-fg-muted: #a3aab4;
+  --color-fg-subtle: #868e99;
+
+  /* Light sources */
+  --color-ice: #8ad8ff;
+  --color-volt: #3e8bff;
+  --color-lime: #d2ff4c;
+  --color-amber: #ffb547;
+  --color-coral: #ff6b5e;
+  --color-paper: #f2efe8;
+
+  /* Project accents */
+  --color-presentai: #7aa2ff;
+  --color-codebeacon: #ffb547;
+  --color-codeguard: #c9f24d;
+
+  /* Fluid type scale */
+  --text-mega: clamp(3.35rem, 11.6vw, 14.5rem);
+  --text-mega--line-height: 0.84;
+  --text-display-1: clamp(2.45rem, 6.2vw, 7.6rem);
+  --text-display-1--line-height: 0.92;
+  --text-display-2: clamp(2.1rem, 4.4vw, 5.4rem);
+  --text-display-2--line-height: 0.95;
+  --text-display-3: clamp(1.55rem, 2.5vw, 2.75rem);
+  --text-display-3--line-height: 1.06;
+  --text-lead: clamp(1.0625rem, 0.55rem + 0.9vw, 1.45rem);
+  --text-lead--line-height: 1.5;
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.25;
+
+  /* Shape */
+  --radius-xs: 2px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  /* Motion */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out-quint: cubic-bezier(0.83, 0, 0.17, 1);
+
+  --breakpoint-3xl: 120rem;
+}
+
+@theme inline {
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  --gutter: clamp(16px, 1.6vw, 28px);
+  --margin: clamp(20px, 4vw, 72px);
+  --section-y: clamp(6rem, 12vw, 11rem);
+  --nav-h: 4.5rem;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-carbon);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: 1.5rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background: var(--color-carbon);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background: rgb(138 216 255 / 0.3);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ice);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  a,
+  button,
+  [role="button"] {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* ==========================================================================
+   Typographic utilities
+   ========================================================================== */
+
+/* Technical metadata label — mono, uppercase, tracked */
+@utility label {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 400;
+}
+
+/* Archivo width axis — expanded / condensed display voices */
+@utility wide {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 125;
+}
+@utility semiwide {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 110;
+}
+@utility condensed {
+  font-family: var(--font-display);
+  font-variation-settings: "wdth" 66;
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Layout utilities
+   ========================================================================== */
+
+@utility shell {
+  width: 100%;
+  max-width: 1760px;
+  margin-inline: auto;
+  padding-inline: var(--margin);
+}
+
+@utility site-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: var(--gutter);
+
+  @media (width >= 48rem) {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+  @media (width >= 64rem) {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+}
+
+@utility section-y {
+  padding-block: var(--section-y);
+}
+
+/* Hairline that fades out at both ends */
+@utility hairline-x {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-line-strong) 12%, var(--color-line-strong) 88%, transparent);
+}
+
+/* ==========================================================================
+   Atmosphere — grain, page grid
+   ========================================================================== */
+
+.grain {
+  position: fixed;
+  inset: -64px;
+  z-index: 70;
+  pointer-events: none;
+  background-image: url("/grain.png");
+  background-size: 128px 128px;
+  opacity: 0.42;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .grain {
+    animation: grain-shift 1.1s steps(5) infinite;
+  }
+}
+
+@keyframes grain-shift {
+  0% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-24px, 14px, 0); }
+  40% { transform: translate3d(18px, -30px, 0); }
+  60% { transform: translate3d(-34px, -8px, 0); }
+  80% { transform: translate3d(28px, 22px, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+/* ==========================================================================
+   Intro curtain — pure CSS so it can never trap the page
+   ========================================================================== */
+
+@property --intro-pct {
+  syntax: "<integer>";
+  initial-value: 0;
+  inherits: false;
+}
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--color-void);
+  clip-path: inset(0 0 0 0);
+  animation: intro-lift 0.75s var(--ease-in-out-quint) 1.1s forwards;
+}
+
+.intro-bar {
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  animation: intro-bar 1s var(--ease-in-out-quint) 0.1s forwards;
+}
+
+.intro-count {
+  counter-reset: intro-pct var(--intro-pct);
+  animation: intro-count 1s var(--ease-in-out-quint) 0.1s forwards;
+}
+
+.intro-count::after {
+  content: counter(intro-pct);
+}
+
+.intro-word {
+  opacity: 0;
+  transform: translateY(110%);
+  animation: intro-word 0.8s var(--ease-out-expo) forwards;
+}
+
+@keyframes intro-lift {
+  to {
+    clip-path: inset(0 0 100% 0);
+    visibility: hidden;
+  }
+}
+@keyframes intro-bar {
+  to { transform: scaleX(1); }
+}
+@keyframes intro-count {
+  to { --intro-pct: 100; }
+}
+@keyframes intro-word {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.intro-seen .intro {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Motion helpers
+   ========================================================================== */
+
+/* Elements revealed by Motion start hidden in SSR output; if JavaScript never
+   runs, a <noscript> style in the layout forces them visible. */
+
+/* A clipping line for masked text reveals (a utility, so variants can
+   override its display) */
+@utility mask-line {
+  display: block;
+  overflow: clip;
+  overflow-clip-margin: 0.08em;
+  padding-bottom: 0.04em;
+  margin-bottom: -0.04em;
+}
+
+/* Marquee */
+@keyframes marquee {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.8); }
+}
+
+@keyframes ping-ring {
+  0% { transform: scale(1); opacity: 0.6; }
+  100% { transform: scale(2.6); opacity: 0; }
+}
+
+@keyframes caret-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* Prompt typing: animates from zero to the element's own width */
+@keyframes typing {
+  from { width: 0; }
+}
+
+/* Packets on the CodeGuard bus: the track spans the bus and slides its own
+   length, so the motion stays on the compositor. Vertical below 64rem. */
+.packet-track {
+  animation: packet-y 4.6s linear infinite both;
+}
+@media (width >= 64rem) {
+  .packet-track {
+    animation-name: packet-x;
+  }
+}
+@keyframes packet-y {
+  0% { transform: translateY(0%); opacity: 0; }
+  6%, 94% { opacity: 1; }
+  100% { transform: translateY(100%); opacity: 0; }
+}
+@keyframes packet-x {
+  0% { transform: translateX(0%); opacity: 0; }
+  6%, 94% { opacity: 1; }
+  100% { transform: translateX(100%); opacity: 0; }
+}
+
+/* Packet travelling along an offset-path */
+@keyframes travel {
+  from { offset-distance: 0%; }
+  to { offset-distance: 100%; }
+}
+
+@keyframes scroll-cue-x {
+  0% { transform: translateX(-100%); }
+  55% { transform: translateX(0%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes scroll-cue {
+  0% { transform: translateY(-100%); }
+  60% { transform: translateY(0%); }
+  100% { transform: translateY(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

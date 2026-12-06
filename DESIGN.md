@@ -1,0 +1,128 @@
+# Abhinav Kumar Jha — Digital Identity · Design Direction
+
+> Working document for the portfolio. Records the research inputs, the creative
+> concept and every token decision so that later changes stay coherent.
+
+---
+
+## 1. Research inputs
+
+| Source | What we took | What we rejected |
+| --- | --- | --- |
+| **UI/UX Pro Max** (`--design-system`, `--domain style/typography/color/ux`, `--stack threejs`) | Patterns *Immersive/Interactive Experience* + *Scroll-Triggered Storytelling*; style blend *Editorial Grid* × *Dark Mode*; rules: one WebGL renderer per page, ≤3k particles baseline on mobile, touch parity for 3D, skip/fallback paths for 3D, final readable state under reduced motion, 1–2 animated focal elements per view, magnetic effect on ≤2 elements per screen, reserve space for fonts (no CLS) | Its generic picks (Brutalism, Exo/Roboto Mono, Orbitron, AI-purple palettes) — wrong mood for this brief |
+| **21st.dev** (MCP) | *Floating navbar with morphing pill indicator* (structure: shared-layout indicator, IntersectionObserver band for active section, accessible mobile panel); Motion's official *Scroll word reveal* (scroll-linked per-word opacity ranges) — both rebuilt in our tokens | Glassmorphic styling, colourful magnetic buttons, novelty preloaders that block content |
+| **Unseen Studio** (unseen.co — direct fetch blocked from this environment; studied via Awwwards write-ups and prior knowledge) | Craft principles: one renderer with multiple scenes, cinematic restraint, small corner UI chrome, big quiet typography, long eased transitions | Its pastel dream-world aesthetic, page-transition architecture, sound |
+
+## 2. Concept — *“An index of an engineer”*
+
+The site is structured like a technical monograph: numbered chapters, figure
+captions (`FIG. 01`), registration marks, coordinates and annotations. Inside
+that editorial frame sit **original computational artworks** — each one is an
+honest explanation of the thing it illustrates, not decoration.
+
+* **Hero — FIG.01 “Latent Lattice”.** A WebGL sculpture: seven stacked layers of
+  metallic nodes, twisted into a spindle, wired by filaments that carry pulses
+  of light (a neural network built as architecture). Pointer tilts it and
+  activates nearby nodes; click/tap sends an *inference wave* through it;
+  scrolling performs an **exploded-view** (layers separate like an axonometric
+  drawing).
+* **Work** — three distinct art directions inside one system:
+  * *PresentAI* → prompt-to-deck composition, slides fanning out in 3D space.
+  * *CodeBeacon* → a product-grade editor with real diagnostics on a real bug,
+    complexity readouts and a one-click fix diff.
+  * *CodeGuard-AI* → a distributed pipeline diagram with flowing packets, a
+    fingerprint-matching explainer (AST normalisation → winnowing), and a
+    forensic similarity graph.
+* **Contact — FIG.07 “Blueprint”.** The hero sculpture returns as an
+  orthographic engineering drawing: every system starts as a drawing.
+
+## 3. Colour
+
+Dark, graphite, cold light. Accents are light sources, not paint.
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `--color-void` | `#060708` | deepest surfaces, canvas backdrop, footer |
+| `--color-carbon` | `#0A0B0D` | page background |
+| `--color-graphite-1` | `#101216` | raised sections |
+| `--color-graphite-2` | `#161A1F` | panels, windows |
+| `--color-graphite-3` | `#1E232A` | hover, strong separators |
+| `--color-line` | `rgb(214 228 255 / 0.08)` | technical grid lines, borders |
+| `--color-line-strong` | `rgb(214 228 255 / 0.16)` | emphasised borders |
+| `--color-fg` | `#ECEEF1` | primary text (≈17:1 on carbon) |
+| `--color-fg-muted` | `#A3AAB4` | secondary text (≈8:1) |
+| `--color-fg-subtle` | `#868E99` | meta labels only (≥4.5:1 on every surface) |
+| `--color-ice` | `#8AD8FF` | primary accent — icy cyan light |
+| `--color-volt` | `#3E8BFF` | electric blue — depth, lighting |
+| `--color-lime` | `#D2FF4C` | acid lime — status/verified, used sparingly |
+| `--color-amber` | `#FFB547` | warnings, CodeBeacon |
+| `--color-coral` | `#FF6B5E` | errors, flagged pairs |
+| `--color-paper` | `#F2EFE8` | PresentAI slide surfaces |
+
+Project accents: PresentAI `#7AA2FF`, CodeBeacon `#FFB547`, CodeGuard `#C9F24D`.
+No purple gradients, no neon text-shadows, glass only on the floating nav.
+
+## 4. Typography
+
+| Role | Family | Settings |
+| --- | --- | --- |
+| Display | **Archivo** (variable, `wdth` 62–125) | Name & statements: `wdth 112–125`, weight 500–600, uppercase for the name; condensed `wdth 62–75` for big numerals |
+| Body / UI | **Geist** | 16px base, line-height 1.6, `text-wrap: pretty` |
+| Technical | **Geist Mono** | labels, metadata, code; 12px uppercase, tracking 0.06em |
+
+Fluid scale (`clamp`): mega (hero name) → display-1 (section statements) →
+display-2 (project titles) → display-3 → lead → body → small → label.
+Specimen comparison (Archivo vs Sora, Space Grotesk, Geist, Unbounded,
+Bricolage, Schibsted) chose extended Archivo for its architectural voice.
+
+## 5. Space, grid, shape
+
+* 4px base unit. Scale 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96 · 128 · 192.
+* Grid: 12 columns ≥1024px, 8 ≥768px, 4 below. Gutter `clamp(16px,1.6vw,28px)`,
+  margin `clamp(20px,4vw,72px)`, content max 1760px. A faint page-wide column
+  grid is drawn behind everything.
+* Section rhythm: `clamp(6rem,12vw,11rem)` vertical padding.
+* Radius: 2px marks/tags · 6px small panels · 10px windows · 16px media · pill for
+  buttons and nav. Panels are near-square; only interactive pills are round.
+* Depth through 1px borders, top-edge highlights and light, not drop shadows.
+
+## 6. Motion language
+
+| Token | Value |
+| --- | --- |
+| `ease-out-expo` | `cubic-bezier(0.16, 1, 0.3, 1)` — reveals, entrances |
+| `ease-out-quart` | `cubic-bezier(0.25, 1, 0.5, 1)` — UI feedback |
+| `ease-in-out-quint` | `cubic-bezier(0.83, 0, 0.17, 1)` — wipes, curtains |
+| durations | micro 160ms · ui 320ms · reveal 900ms · cinematic 1400ms |
+| stagger | char 22ms · word 45ms · line 90ms · item 70ms |
+| springs | soft (120/20) · snappy (420/34) · magnetic (180/14, mass .2) |
+
+Rules: enter slow, exit fast. Reveal once. Scroll-linked motion transforms
+artwork, never text legibility (one exception: the manifesto word-reveal,
+which renders at full opacity under reduced motion). No bounce. Under
+`prefers-reduced-motion` every element renders in its final state, parallax
+and pinning are disabled, the 3D scene is replaced by its still render.
+
+## 7. Interaction
+
+* Floating pill navigation with a sliding active indicator tracking sections.
+* Magnetic pull on at most two focal CTAs per view.
+* Desktop-only cursor follower that augments (never hides) the native cursor
+  and shows contextual labels; off for touch and reduced motion.
+* Every control is a real `<a>`/`<button>` with visible focus.
+
+## 8. Performance & accessibility guardrails
+
+* One WebGL renderer (hero only), lazy-loaded with `next/dynamic` (`ssr:false`),
+  paused off-screen, DPR clamped, lighter on mobile, still-image fallback.
+* All other art is SVG / DOM / Canvas2D.
+* Route is fully static (`ensureStatic = 'navigation'`).
+* Semantic landmarks, one `h1`, skip link, `aria` labels on icon links,
+  contrast ≥ 4.5:1 for text, 44px touch targets.
+
+## 9. Data integrity
+
+* Every fact comes from the resume or the brief. No invented metrics, roles,
+  dates or URLs. Illustrative datasets inside artworks are labelled as such.
+* Open question: Codeforces max rating — brief says **1412**, resume says
+  **1212**. Single source of truth in `src/content/achievements.ts`.
