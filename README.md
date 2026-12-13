@@ -101,10 +101,13 @@ never claims live numbers.
   hero (1200 × 630). Re-capture it if the hero changes.
 - **Reduced motion.** Everything renders in its final, readable state: no
   pinning, parallax, counters or travelling packets.
-- **Section ambience.** The background tone changes with the section in
-  view (and with each project inside Work), crossfading as the nav updates.
-  Tones and light positions are in `src/app/globals.css` under "Section
-  ambience"; the observer is `src/components/layout/ambient.tsx`.
+- **Backdrop.** A fixed WebGL "data corridor" behind the page
+  (`src/components/art/backdrop/`: the shader is `shader.ts`). Scroll moves
+  its camera; the Work index rail strafes it through `src/lib/backdrop.ts`.
+  The CSS fallback and fade-in are in `globals.css` under "Backdrop".
+- **Horizontal motion.** Kinetic type bands (`motion/velocity-marquee.tsx`)
+  and the pinned "At a glance" project rail (`sections/work/systems-rail.tsx`),
+  which falls back to a swipe carousel on small screens and reduced motion.
 
 ## Structure
 
@@ -113,8 +116,9 @@ src/
   app/                 layout, page, metadata files (icons, OG image, robots, sitemap)
   components/
     art/lattice/       WebGL hero: geometry, scene, canvas
-    layout/            navigation, footer, section ambience, atmosphere (grid, grain, intro), cursor
-    motion/            reveal, split text, scroll word reveal, counter, magnetic, parallax
+    art/backdrop/      WebGL page backdrop: shader + canvas
+    layout/            navigation, footer, atmosphere (grid, grain, intro), cursor
+    motion/            reveal, split text, scroll word reveal, counter, magnetic, parallax, velocity marquee
     sections/          hero, about, work, stack, achievements, journey, contact
     ui/                links, section header, marks, local time
   content/             all copy and data

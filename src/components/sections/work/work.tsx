@@ -6,6 +6,7 @@ import { Chapter } from "./chapter";
 import { DeckFigure } from "./deck-figure";
 import { EditorFigure } from "./editor-figure";
 import { PipelineFigure } from "./pipeline-figure";
+import { SystemsRail } from "./systems-rail";
 
 export function Work() {
   return (
@@ -25,7 +26,11 @@ export function Work() {
             A deck generator, a code-forensics workbench and a distributed plagiarism engine — each designed and built across the full stack, from storage to interface.
           </Reveal>
         </div>
+      </div>
 
+      <SystemsRail />
+
+      <div className="shell">
         <ol className="mt-20 space-y-28 md:mt-28 md:space-y-40">
           <li>
             <Chapter project={projectById.presentai} layout="figure-right" figure={<DeckFigure />} />

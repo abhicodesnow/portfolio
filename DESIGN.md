@@ -20,6 +20,13 @@ captions (`FIG. 01`), registration marks, coordinates and annotations. Inside
 that editorial frame sit **original computational artworks** — each one is an
 honest explanation of the thing it illustrates, not decoration.
 
+* **Backdrop — FIG.00 “Data corridor”.** A fixed full-screen WebGL scene
+  behind every section: a glossy circuit-board floor whose traces carry light
+  pulses toward the viewer, two rows of volumetric light columns reflected in
+  wet patches, a distant skyline of server towers and depth-of-field dust.
+  Scrolling flies the camera down the corridor (scroll speed stretches the
+  streaks), the Work index strafes it sideways, the pointer adds parallax. It
+  replaces the per-section colour ambience; the page tone is one graphite.
 * **Hero — FIG.01 “Latent Lattice”.** A WebGL sculpture: seven node-plates
   narrowing into a latent bottleneck and widening again (an autoencoder built
   as architecture), wired by filaments that carry pulses of light. The pointer
@@ -31,6 +38,15 @@ honest explanation of the thing it illustrates, not decoration.
 * **About — FIG.02 “Interest graph”.** Seven interests on a ring; the chords a
   shipped project exercises carry its name. List and graph share one highlight
   state (hover/focus previews, click pins).
+* **Kinetic type bands.** Two counter-drifting rows of display type between
+  chapters (focus areas · project names after the hero, the toolchain before
+  Stack). They drift on their own, speed up and reverse with scroll velocity,
+  and skew on fast scrolls. Decorative and `aria-hidden`: every word is stated
+  elsewhere.
+* **Work — “At a glance” index (02.0).** The three projects as a horizontal
+  rail of cards. From 64rem it pins and vertical scroll moves it sideways;
+  below that, and under reduced motion, it is a native swipe carousel with
+  snap points. Each card links to its chapter.
 * **Work** — three distinct art directions inside one system:
   * *PresentAI* (FIG.03) → one prompt, five generated slides fanning out with
     scroll.
@@ -77,17 +93,14 @@ Project accents: PresentAI `#7AA2FF`, CodeBeacon `#FFB547`, CodeGuard `#C9F24D`.
 No purple gradient fills, no neon text-shadows, glass only on the floating nav;
 violet and orchid appear only as soft ambient light.
 
-**Section ambience.** The page tone follows the section in view: each
-section — and, inside Work, each project — has its own tone and two soft
-lights, walking the colour wheel so neighbouring sections never share a
-hue: hero blue, About violet, Work cyan, PresentAI periwinkle, CodeBeacon
-amber, CodeGuard lime (the only green), Stack orchid, Achievements coral,
-Journey aqua, Contact electric blue. They crossfade over 1.6s as the nav
-changes section while the lights drift to new positions; under reduced
-motion the change is instant and nothing moves. All tones sit at the same
-lightness, and every text tier keeps its contrast target at the brightest
-point of every light and on every card. Values live in `globals.css` under
-"Section ambience".
+**Backdrop light.** The page tone is a single graphite (`--color-carbon`);
+light comes from the backdrop scene (FIG.00) in the same cold palette — volt
+and ice columns, rare lime pulses. Its brightness is capped so every text
+tier keeps its contrast target over the brightest point of the scene, and
+the horizon haze is kept edge-free so it never reads as a highlighted row.
+Until the first frame, without WebGL, or with Save-Data, a static gradient
+in the same tone stands in. (This replaces the earlier per-section colour
+ambience.)
 
 **Text tiers.** One ink at three emphasis levels, sized by perceived
 contrast rather than WCAG 2 ratios, which overstate how well light text
@@ -152,8 +165,12 @@ and pinning are disabled, the 3D scene is replaced by its still render.
 
 ## 8. Performance & accessibility guardrails
 
-* One WebGL renderer (hero only), lazy-loaded with `next/dynamic` (`ssr:false`),
-  paused off-screen, DPR clamped, lighter on mobile, still-image fallback.
+* Two WebGL contexts: the hero lattice (R3F, lazy-loaded with `next/dynamic`,
+  paused off-screen, DPR clamped, lighter on mobile, still-image fallback) and
+  the backdrop (one raw fragment shader, no three.js; rendered at ~0.6× CSS
+  resolution and stepped down automatically when frames run long; paused when
+  the tab is hidden; one still frame under reduced motion; CSS gradient
+  without WebGL or with Save-Data).
 * All other art is SVG / DOM / Canvas2D.
 * Route is fully static (`ensureStatic = 'navigation'`).
 * Semantic landmarks, one `h1`, skip link, `aria` labels on icon links,
