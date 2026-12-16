@@ -19,7 +19,7 @@ export function Stack() {
             lineClassName={["text-fg", "text-fg-muted"]}
           />
           <Reveal y={16} as="p" className="col-span-full max-w-[40ch] text-[1.0625rem] leading-relaxed text-fg-muted lg:col-span-4">
-            No proficiency bars. Every tool here is on my resume, and each one points to the projects that put it to work. Hover or tap a project to isolate its stack.
+            No proficiency bars. Every tool here is on my resume or in a project above, with marks showing which projects put it to work. Hover or tap a project to isolate its stack.
           </Reveal>
         </div>
 

@@ -6,7 +6,7 @@ import { skillGroups, skills, type Skill, type SkillGroupId } from "@/content/sk
 import { cn } from "@/lib/utils";
 
 /**
- * Tools × projects. Each row is a tool from the resume; each column is a
+ * Tools × projects. Each row is a tool from skills.ts; each column is a
  * project; a mark says how the project used it. Hover or focus a project
  * column to isolate its stack (click pins it). A sticky group index on the
  * left tracks where you are on desktop.
@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
 
 type ProjectId = Project["id"];
 
-const SHORT: Record<ProjectId, string> = { presentai: "PAI", codebeacon: "CB", codeguard: "CG" };
+const SHORT: Record<ProjectId, string> = { presentai: "PAI", codebeacon: "CB", codeguard: "CG", aetheros: "AOS" };
 
 const relation = (s: Skill, p: ProjectId) => s.usedIn?.find((u) => u.project === p)?.relation ?? null;
 const grouped = skillGroups.map((g) => ({ ...g, items: skills.filter((s) => s.group === g.id) }));
@@ -141,7 +141,7 @@ export function SkillMatrix() {
                 const on = focus === p.id;
                 const dim = focus !== null && !on;
                 return (
-                  <th key={p.id} scope="col" className="w-14 py-1.5 text-center font-normal sm:w-24 md:w-32" style={{ ["--accent" as string]: p.accent }}>
+                  <th key={p.id} scope="col" className="w-12 py-1.5 text-center font-normal sm:w-20 md:w-28" style={{ ["--accent" as string]: p.accent }}>
                     <button
                       type="button"
                       aria-pressed={pinned === p.id}
@@ -172,7 +172,7 @@ export function SkillMatrix() {
           {grouped.map((g) => (
             <tbody key={g.id} id={`stack-${g.id}`} className="scroll-mt-[calc(var(--nav-h)+7rem)]">
               <tr>
-                <th scope="rowgroup" colSpan={5} className="pb-2 pt-8 text-left font-normal">
+                <th scope="rowgroup" colSpan={2 + projects.length} className="pb-2 pt-8 text-left font-normal">
                   <span className="label text-ice">{g.code}</span>
                   <span className="label ml-3 text-fg">{g.label}</span>
                 </th>

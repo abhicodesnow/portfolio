@@ -2,9 +2,9 @@ import type { Project } from "./projects";
 
 /**
  * Technical ecosystem. `core` skills come verbatim from the resume's skills
- * list. `shipped` technologies are not on that list but appear in the
- * resume's project descriptions. Project links (`usedIn`) are only drawn
- * where the resume states the relationship.
+ * list. `shipped` technologies are not on that list but are used in a
+ * project. Project links (`usedIn`) are only drawn where the resume or the
+ * project's repository states the relationship.
  */
 
 export type SkillGroupId = "languages" | "interface" | "runtime" | "data" | "infra" | "intelligence" | "foundations";
@@ -34,12 +34,13 @@ const sandbox = (...ids: Project["id"][]) => ids.map((project) => ({ project, re
 export const skills: Skill[] = [
   // Languages
   { id: "typescript", name: "TypeScript", group: "languages", tier: "core", usedIn: built("presentai") },
-  { id: "python", name: "Python", group: "languages", tier: "core", usedIn: [...built("codeguard", "codebeacon")] , note: "Static-analysis worker; FastAPI backend" },
-  { id: "cpp", name: "C++", group: "languages", tier: "core", usedIn: sandbox("codebeacon") },
+  { id: "python", name: "Python", group: "languages", tier: "core", usedIn: built("codeguard", "codebeacon", "aetheros"), note: "Static-analysis worker; FastAPI backend; OS test harness" },
+  { id: "cpp", name: "C++", group: "languages", tier: "core", usedIn: [...sandbox("codebeacon"), ...built("aetheros")], note: "Freestanding C++20 kernel" },
   { id: "javascript", name: "JavaScript", group: "languages", tier: "core", usedIn: sandbox("codebeacon") },
   { id: "java", name: "Java", group: "languages", tier: "core", usedIn: sandbox("codebeacon") },
   { id: "sql", name: "SQL", group: "languages", tier: "core" },
   { id: "bash", name: "Bash", group: "languages", tier: "core" },
+  { id: "nasm", name: "NASM", group: "languages", tier: "shipped", usedIn: built("aetheros"), note: "x86-64 assembly" },
 
   // AI & ML
   { id: "llms", name: "LLMs", group: "intelligence", tier: "core", usedIn: built("presentai", "codebeacon", "codeguard"), note: "Groq · Llama 3.3 70B" },
@@ -47,10 +48,11 @@ export const skills: Skill[] = [
 
   // Infrastructure
   { id: "kafka", name: "Apache Kafka", group: "infra", tier: "core", usedIn: built("codeguard") },
-  { id: "docker", name: "Docker", group: "infra", tier: "core" },
+  { id: "docker", name: "Docker", group: "infra", tier: "core", usedIn: built("aetheros") },
   { id: "gce", name: "GCE", group: "infra", tier: "core", note: "Google Compute Engine" },
   { id: "git", name: "Git", group: "infra", tier: "core" },
   { id: "minio", name: "MinIO", group: "infra", tier: "shipped", usedIn: built("codeguard") },
+  { id: "qemu", name: "QEMU / KVM", group: "infra", tier: "shipped", usedIn: built("aetheros") },
 
   // Data
   { id: "redis", name: "Redis", group: "data", tier: "core", usedIn: built("presentai", "codebeacon", "codeguard") },
@@ -65,6 +67,7 @@ export const skills: Skill[] = [
   { id: "express", name: "Express.js", group: "runtime", tier: "core" },
   { id: "fastapi", name: "FastAPI", group: "runtime", tier: "shipped", usedIn: built("codebeacon") },
   { id: "graphql", name: "GraphQL", group: "runtime", tier: "shipped", usedIn: built("codeguard"), note: "Apollo Server & Client" },
+  { id: "wasm", name: "WebAssembly", group: "runtime", tier: "shipped", usedIn: built("aetheros"), note: "Own interpreter" },
 
   // Interface
   { id: "react", name: "React", group: "interface", tier: "core", usedIn: built("codebeacon", "codeguard"), note: "via Next.js" },

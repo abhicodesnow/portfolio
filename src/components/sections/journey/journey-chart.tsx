@@ -140,7 +140,11 @@ export function JourneyChart() {
               delay={0.4}
               className="bg-[repeating-linear-gradient(135deg,rgba(138,216,255,0.16)_0_6px,transparent_6px_12px)] ring-1 ring-ice/25 ring-inset"
             >
-              <span className="label flex h-full items-center whitespace-nowrap px-3 text-fg">{builtDuringBtech.projects.join(" · ")}</span>
+              <span className="label flex h-full items-center whitespace-nowrap px-3 text-fg">
+                {/* All the names only fit the bar from 90rem; the list below always states them. */}
+                <span className="min-[90rem]:hidden">{builtDuringBtech.projects.length} projects</span>
+                <span className="hidden min-[90rem]:inline">{builtDuringBtech.projects.join(" · ")}</span>
+              </span>
             </Bar>
           </div>
 

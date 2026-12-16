@@ -86,7 +86,7 @@ function ProjectCard({ project, progress, still }: { project: Project; progress:
 }
 
 /**
- * The three projects as a horizontal index. On wide screens the rail pins and
+ * The projects as a horizontal index. On wide screens the rail pins and
  * vertical scrolling moves it sideways (the backdrop camera strafes with it);
  * on touch screens and under reduced motion it is a native swipe carousel.
  */
@@ -176,7 +176,7 @@ export function SystemsRail() {
               <span className="label text-fg-subtle">Index</span>
               <div className="mt-16 lg:mt-0">
                 <p className="semiwide text-display-3 font-normal tracking-[-0.03em] text-fg">
-                  Three builds,
+                  Four builds,
                   <br />
                   <span className="text-fg-muted">side by side.</span>
                 </p>

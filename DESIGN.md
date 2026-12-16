@@ -43,11 +43,11 @@ honest explanation of the thing it illustrates, not decoration.
   Stack). They drift on their own, speed up and reverse with scroll velocity,
   and skew on fast scrolls. Decorative and `aria-hidden`: every word is stated
   elsewhere.
-* **Work — “At a glance” index (02.0).** The three projects as a horizontal
+* **Work — “At a glance” index (02.0).** The projects as a horizontal
   rail of cards. From 64rem it pins and vertical scroll moves it sideways;
   below that, and under reduced motion, it is a native swipe carousel with
   snap points. Each card links to its chapter.
-* **Work** — three distinct art directions inside one system:
+* **Work** — a distinct art direction per project inside one system:
   * *PresentAI* (FIG.03) → one prompt, five generated slides fanning out with
     scroll.
   * *CodeBeacon* (FIG.04) → a product-grade editor on a real off-by-one bug:
@@ -56,6 +56,8 @@ honest explanation of the thing it illustrates, not decoration.
   * *CodeGuard-AI* (FIG.05) → the six-stage event-driven pipeline with flowing
     packets, and a fingerprint explainer (renamed code → same normalised AST →
     same winnowed hashes).
+  * *AetherOS* → a real screenshot of its desktop running in QEMU
+    (`public/aetheros-desktop.webp`, from the AetherOS repo's `docs/media`).
 * **Stack — Tab.01.** Tools × projects matrix instead of a badge wall: filled
   mark = built with, ring = runs in the sandbox; no self-rating.
 * **Achievements — FIG.06.** Codeforces max rating placed on the public rank
@@ -89,7 +91,8 @@ Dark, graphite, cold light. Accents are light sources, not paint.
 | `--color-coral` | `#FF6B5E` | errors, flagged pairs |
 | `--color-paper` | `#F2EFE8` | PresentAI slide surfaces |
 
-Project accents: PresentAI `#7AA2FF`, CodeBeacon `#FFB547`, CodeGuard `#C9F24D`.
+Project accents: PresentAI `#7AA2FF`, CodeBeacon `#FFB547`, CodeGuard `#C9F24D`,
+AetherOS `#6FE7D2`.
 No purple gradient fills, no neon text-shadows, glass only on the floating nav;
 violet and orchid appear only as soft ambient light.
 

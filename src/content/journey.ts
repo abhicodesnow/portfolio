@@ -79,5 +79,5 @@ export const journey: JourneyEvent[] = [
 export const builtDuringBtech = {
   from: "2024-08",
   label: "Built during B.Tech",
-  projects: ["PresentAI", "CodeBeacon", "CodeGuard-AI"],
+  projects: ["PresentAI", "CodeBeacon", "CodeGuard-AI", "AetherOS"],
 };

@@ -5,7 +5,7 @@ like a technical monograph — numbered chapters, figure captions and original
 computational artwork, led by a WebGL “latent lattice” that unfolds into a
 diagram as you scroll.
 
-**Live:** https://portfolio-nine-xi-xsebrob4cw.vercel.app/
+**Live:** https://abhicodesnow.in
 
 Design rationale, tokens and motion rules live in [`DESIGN.md`](./DESIGN.md).
 
@@ -55,16 +55,16 @@ npm run lint
 
 | Variable | Purpose |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Canonical origin, e.g. `https://portfolio-nine-xi-xsebrob4cw.vercel.app` — used for metadata, Open Graph URLs, `robots.txt` and `sitemap.xml`. On Vercel the project's production domain is used automatically when this is unset; elsewhere it falls back to `http://localhost:3000`. |
+| `NEXT_PUBLIC_SITE_URL` | Canonical origin, e.g. `https://www.abhicodesnow.in` — used for metadata, Open Graph URLs, `robots.txt` and `sitemap.xml`. On Vercel the project's production domain is used automatically when this is unset; elsewhere it falls back to `http://localhost:3000`. |
 
 ## Deployment
 
-The site is live on Vercel at
-**https://portfolio-nine-xi-xsebrob4cw.vercel.app/**.
+The site is live at **https://abhicodesnow.in**, hosted on Vercel. The apex
+domain redirects to `www.abhicodesnow.in`.
 
 Vercel detects Next.js on its own, so no build settings are needed: the
 build command is `next build` and the whole page is served as static
-content. If you add a custom domain, set `NEXT_PUBLIC_SITE_URL` to it in the
+content. If the domain changes, set `NEXT_PUBLIC_SITE_URL` to the new one in the
 project's environment variables (Settings → Environment Variables) and
 redeploy, so link previews and the sitemap point at the new address.
 
@@ -75,7 +75,7 @@ Every fact on the page comes from one place: `src/content/`.
 | File | What it holds |
 | --- | --- |
 | `profile.ts` | Name, headline, summary, email, location, social links, education, interests |
-| `projects.ts` | The three projects: copy, stack, engineering notes, links |
+| `projects.ts` | The four projects: copy, stack, engineering notes, links |
 | `skills.ts` | Tools, their groups, and which projects used them (drives the Stack matrix) |
 | `achievements.ts` | Codeforces, CodeChef, TakeUForward, LeetCode — static figures and profile links |
 | `journey.ts` | Timeline events and dates |

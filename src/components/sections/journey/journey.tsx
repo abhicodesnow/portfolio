@@ -15,7 +15,7 @@ const entries: Entry[] = journey.flatMap((e): Entry[] =>
         {
           id: "built",
           label: "During B.Tech",
-          title: "Three systems, built end to end",
+          title: "Four systems, built end to end",
           body: `${builtDuringBtech.projects.slice(0, -1).join(", ")} and ${builtDuringBtech.projects.at(-1)} — from storage to interface.`,
           kind: "milestone",
         },

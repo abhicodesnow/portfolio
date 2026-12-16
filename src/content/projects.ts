@@ -1,13 +1,14 @@
 /**
  * Selected work. Facts and links come from the resume (including the
- * hyperlinks embedded in the PDF). Nothing here is invented: if a link is
+ * hyperlinks embedded in the PDF); AetherOS postdates it and follows its
+ * repository README and benchmarks. Nothing here is invented: if a link is
  * missing it stays `undefined` and the UI hides that action.
  */
 
 export type ProjectLink = { label: string; href: string };
 
 export type Project = {
-  id: "presentai" | "codebeacon" | "codeguard";
+  id: "presentai" | "codebeacon" | "codeguard" | "aetheros";
   index: string;
   title: string;
   /** Short subtitle used on the resume */
@@ -135,6 +136,46 @@ export const projects: Project[] = [
       github: "https://github.com/abhicodesnow/CodeGuard-AI_Plagiarism_Engine",
     },
     accent: "var(--color-codeguard)",
+  },
+  {
+    id: "aetheros",
+    index: "04",
+    title: "AetherOS",
+    kicker: "Capability microkernel",
+    category: ["Operating systems", "Low-level"],
+    description:
+      "An experimental x86-64 microkernel in freestanding C++20 and NASM, with its own desktop — watch IPC live, crash a userspace driver, and rewind an application while the rest of the system keeps running.",
+    stack: ["C++20", "NASM", "x86-64", "Limine", "QEMU / KVM", "WebAssembly", "VirtIO", "CMake", "Python", "Docker", "GitHub Actions"],
+    contributions: [
+      {
+        title: "Capability kernel",
+        body: "Per-core preemptive scheduling, four-level paging with W^X, and capability-checked IPC averaging 1.15 µs per 64-byte round trip over one million iterations on QEMU/KVM.",
+      },
+      {
+        title: "Copy-on-write checkpoints",
+        body: "Snapshots a live process with 4 MiB of private data in a median 34.58 µs on KVM, then restores its registers and memory after a crash.",
+      },
+      {
+        title: "Restartable drivers",
+        body: "VirtIO block, VirtIO serial and PS/2 input run as isolated Ring 3 services; automated tests inject faults, restart them and check they work again.",
+      },
+      {
+        title: "Desktop from scratch",
+        body: "A software compositor with overlapping windows, three desks and fourteen apps. Files, Bash and Chromium run in a companion Linux VM behind native windows.",
+      },
+    ],
+    features: [
+      "Capability-based IPC",
+      "Crash recovery by checkpoint rewind",
+      "Restartable userspace drivers",
+      "WebAssembly interpreter",
+      "Windowed desktop with 14 apps",
+      "Structured-data shell",
+    ],
+    links: {
+      github: "https://github.com/abhicodesnow/AetherOS",
+    },
+    accent: "var(--color-aetheros)",
   },
 ];
 
