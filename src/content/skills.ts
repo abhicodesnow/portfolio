@@ -43,7 +43,7 @@ export const skills: Skill[] = [
   { id: "nasm", name: "NASM", group: "languages", tier: "shipped", usedIn: built("aetheros"), note: "x86-64 assembly" },
 
   // AI & ML
-  { id: "llms", name: "LLMs", group: "intelligence", tier: "core", usedIn: built("presentai", "codebeacon", "codeguard"), note: "Groq · Llama 3.3 70B" },
+  { id: "llms", name: "LLMs", group: "intelligence", tier: "core", usedIn: built("presentai", "codebeacon", "codeguard"), note: "Groq · GPT-OSS 120B" },
   { id: "ml", name: "Machine Learning", group: "intelligence", tier: "core", usedIn: built("codebeacon"), note: "Six-feature Random Forest" },
 
   // Infrastructure
@@ -67,7 +67,7 @@ export const skills: Skill[] = [
   { id: "express", name: "Express.js", group: "runtime", tier: "core" },
   { id: "fastapi", name: "FastAPI", group: "runtime", tier: "shipped", usedIn: built("codebeacon") },
   { id: "graphql", name: "GraphQL", group: "runtime", tier: "shipped", usedIn: built("codeguard"), note: "Apollo Server & Client" },
-  { id: "wasm", name: "WebAssembly", group: "runtime", tier: "shipped", usedIn: built("aetheros"), note: "Own interpreter" },
+  { id: "wasm", name: "WebAssembly", group: "runtime", tier: "shipped", usedIn: built("aetheros"), note: "Subset interpreter with 9 opcodes" },
 
   // Interface
   { id: "react", name: "React", group: "interface", tier: "core", usedIn: built("codebeacon", "codeguard"), note: "via Next.js" },

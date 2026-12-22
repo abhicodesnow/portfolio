@@ -126,6 +126,18 @@
     overflow-x: clip;
   }
 
+  /* Text dims the city lights right behind it (backdrop skyline), so small
+     labels stay legible over lit windows. Dark-on-light text opts out. */
+  main,
+  footer {
+    text-shadow: 0 0 2px var(--color-carbon), 0 0 5px var(--color-carbon), 0 0 10px var(--color-carbon);
+  }
+
+  .text-carbon,
+  .bg-paper {
+    text-shadow: none;
+  }
+
   ::selection {
     background: rgb(138 216 255 / 0.3);
     color: #fff;
@@ -255,6 +267,21 @@
 
 .backdrop canvas.is-ready {
   opacity: 1;
+}
+
+/* Holding and dragging looks around the city; the page steps back meanwhile. */
+main,
+footer {
+  transition: opacity 0.45s var(--ease-out-quart);
+}
+
+.is-looking,
+.is-looking * {
+  cursor: grabbing !important;
+}
+
+.is-looking :is(main, footer) {
+  opacity: 0.06;
 }
 
 .grain {
@@ -392,12 +419,13 @@
   from { width: 0; }
 }
 
-/* Packets on the CodeGuard bus: the track spans the bus and slides its own
-   length, so the motion stays on the compositor. Vertical below 64rem. */
+/* Packets on an architecture bus: the track spans the bus and slides its own
+   length, so the motion stays on the compositor. Vertical until the figure
+   is 42rem wide (@2xl). */
 .packet-track {
   animation: packet-y 4.6s linear infinite both;
 }
-@media (width >= 64rem) {
+@container (width >= 42rem) {
   .packet-track {
     animation-name: packet-x;
   }

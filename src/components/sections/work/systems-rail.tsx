@@ -10,7 +10,7 @@ import { useMediaQuery, usePrefersReducedMotion } from "@/lib/hooks";
 import { cn } from "@/lib/utils";
 
 /** How far the backdrop camera strafes across the whole rail (world units). */
-const STRAFE = 9;
+const STRAFE = 5;
 
 function ProjectCard({ project, progress, still }: { project: Project; progress: MotionValue<number>; still: boolean }) {
   // The outlined index drifts against the card as the rail moves (depth cue).

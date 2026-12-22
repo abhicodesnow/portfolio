@@ -247,11 +247,12 @@ export function Hero() {
 
             <Reveal trigger="mount" delay={1} y={10} className="hidden justify-center xl:col-span-4 xl:flex">
               <a href="#about" className="label group flex items-center gap-3 text-fg-muted transition-colors hover:text-fg">
-                <span>Scroll to explore</span>
+                <span className="whitespace-nowrap">Scroll to explore</span>
                 <span aria-hidden="true" className="relative block h-px w-12 overflow-hidden bg-line-strong">
                   <span className="absolute inset-y-0 left-0 w-full bg-ice motion-safe:animate-[scroll-cue-x_2.4s_var(--ease-in-out-quint)_infinite]" />
                 </span>
               </a>
+              <span className="label ml-5 hidden whitespace-nowrap border-l border-line-strong pl-5 text-fg-subtle [@media(hover:hover)]:inline">Drag to look around</span>
             </Reveal>
 
             <Reveal trigger="mount" delay={1.05} y={10} className="col-span-2 sm:col-span-1 xl:col-span-4">

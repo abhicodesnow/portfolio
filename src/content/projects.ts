@@ -31,11 +31,11 @@ export const projects: Project[] = [
     category: ["AI", "Full-stack"],
     description:
       "A full-stack AI presentation generator built with TypeScript, Node.js and PostgreSQL — from a single idea to a structured deck.",
-    stack: ["TypeScript", "Node.js", "PostgreSQL", "Groq · Llama 3.3 70B", "Drizzle ORM", "Supabase", "Redis", "pnpm monorepo", "Vercel", "Render"],
+    stack: ["TypeScript", "Node.js", "PostgreSQL", "Groq · GPT-OSS 120B", "Drizzle ORM", "Supabase", "Redis", "pnpm monorepo", "Vercel", "Render"],
     contributions: [
       {
         title: "Fast generation",
-        body: "Integrated Groq's API with Llama 3.3 70B for lightning-fast slide content generation.",
+        body: "Integrated Groq's API with GPT-OSS 120B for lightning-fast slide content generation.",
       },
       {
         title: "Type-safe persistence",
@@ -61,7 +61,7 @@ export const projects: Project[] = [
     category: ["AI", "Developer tools", "Code intelligence"],
     description:
       "A full-stack code analysis and execution platform built on Next.js, FastAPI and the Monaco editor — static analysis, a local ML model and an LLM reviewer in one workflow.",
-    stack: ["Next.js", "FastAPI", "Monaco Editor", "Lizard (AST)", "Random Forest", "Groq · Llama 3.3 70B", "Redis", "Supabase Auth", "Drizzle ORM", "PostgreSQL"],
+    stack: ["Next.js", "FastAPI", "Monaco Editor", "Lizard (AST)", "Random Forest", "Groq · GPT-OSS 120B", "Redis", "Supabase Auth", "Drizzle ORM", "PostgreSQL"],
     contributions: [
       {
         title: "Analysis core",
@@ -73,7 +73,7 @@ export const projects: Project[] = [
       },
       {
         title: "LLM diagnostics",
-        body: "Groq (Llama 3.3 70B) diagnostic reviews, one-click hazard auto-fixing and deterministic offline fallbacks.",
+        body: "Groq (GPT-OSS 120B) diagnostic reviews, one-click hazard auto-fixing and deterministic offline fallbacks.",
       },
       {
         title: "Editor experience",
@@ -101,7 +101,7 @@ export const projects: Project[] = [
     category: ["AI", "Distributed systems", "Forensics"],
     description:
       "An event-driven, asynchronous, multi-stage code analysis and plagiarism detection platform — structural clone detection that survives renaming and reformatting, with an LLM forensic second opinion.",
-    stack: ["Apache Kafka", "Redis", "MinIO", "Node.js", "Apollo GraphQL", "Busboy", "Python", "Groq · Llama", "Next.js", "Apollo Client"],
+    stack: ["Apache Kafka", "Redis", "MinIO", "Node.js", "Apollo GraphQL", "Busboy", "Python", "Groq · GPT-OSS 120B", "Next.js", "Apollo Client"],
     contributions: [
       {
         title: "Event-driven architecture",
@@ -117,7 +117,7 @@ export const projects: Project[] = [
       },
       {
         title: "LLM semantic forensics",
-        body: "An AI forensic worker on Llama via Groq, with candidate-pair deduplication and rate limiting, producing structured plagiarism verdicts.",
+        body: "An AI forensic worker on GPT-OSS via Groq, with candidate-pair deduplication and rate limiting, producing structured plagiarism verdicts.",
       },
       {
         title: "Real-time dashboard",
@@ -168,7 +168,7 @@ export const projects: Project[] = [
       "Capability-based IPC",
       "Crash recovery by checkpoint rewind",
       "Restartable userspace drivers",
-      "WebAssembly interpreter",
+      "Minimal WebAssembly subset interpreter",
       "Windowed desktop with 14 apps",
       "Structured-data shell",
     ],

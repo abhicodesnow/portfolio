@@ -20,12 +20,18 @@ captions (`FIG. 01`), registration marks, coordinates and annotations. Inside
 that editorial frame sit **original computational artworks** — each one is an
 honest explanation of the thing it illustrates, not decoration.
 
-* **Backdrop — FIG.00 “Data corridor”.** A fixed full-screen WebGL scene
-  behind every section: a glossy circuit-board floor whose traces carry light
-  pulses toward the viewer, two rows of volumetric light columns reflected in
-  wet patches, a distant skyline of server towers and depth-of-field dust.
-  Scrolling flies the camera down the corridor (scroll speed stretches the
-  streaks), the Work index strafes it sideways, the pointer adds parallax. It
+* **Backdrop — FIG.00 “Night city”.** A fixed full-screen WebGL scene
+  behind every section: a real 3D city around the camera, endless along the
+  avenue. Blocks with setbacks, three window styles with rooms behind the glass
+  (icy light, about one in five warm), shop fronts, neon edges and screens
+  running code; a glossy circuit-board avenue with pulses, light columns, cars
+  and wet reflections; lights in the air, a far skyline, stars and a moon.
+  Scrolling flies the camera down the avenue (scroll speed stretches the
+  streaks), the Work index strafes it sideways, the pointer adds parallax.
+  **Hold and drag** turns the view in any direction, all the way round; the page
+  fades back meanwhile, and the view eases home about two seconds after release
+  or at once on scroll. Mouse only (touch keeps scrolling); links and controls
+  keep their normal press; a double click still selects text. It
   replaces the per-section colour ambience; the page tone is one graphite.
 * **Hero — FIG.01 “Latent Lattice”.** A WebGL sculpture: seven node-plates
   narrowing into a latent bottleneck and widening again (an autoencoder built
@@ -47,15 +53,14 @@ honest explanation of the thing it illustrates, not decoration.
   rail of cards. From 64rem it pins and vertical scroll moves it sideways;
   below that, and under reduced motion, it is a native swipe carousel with
   snap points. Each card links to its chapter.
-* **Work** — a distinct art direction per project inside one system:
-  * *PresentAI* (FIG.03) → one prompt, five generated slides fanning out with
-    scroll.
-  * *CodeBeacon* (FIG.04) → a product-grade editor on a real off-by-one bug:
-    inline diagnostic, complexity readouts, and a one-click fix you can toggle.
-    Illustrative — nothing executes.
-  * *CodeGuard-AI* (FIG.05) → the six-stage event-driven pipeline with flowing
-    packets, and a fingerprint explainer (renamed code → same normalised AST →
-    same winnowed hashes).
+* **Work** — real screenshots of each project running, numbered in the order
+  you would use it (`public/work/`), plus its architecture as one line of
+  stages with flowing packets. The packets take the chapter's accent colour.
+  * *PresentAI* (FIG.03) → a topic, the deck it became, one slide presented.
+  * *CodeBeacon* (FIG.04) → a real overflow bug: marked in the editor,
+    explained in the report, then shown to be real in the sandbox.
+  * *CodeGuard-AI* (FIG.05) → the six-stage pipeline, then a sample class from
+    the repo's calibration corpus: the graph of copies and one pair's report.
   * *AetherOS* → a real screenshot of its desktop running in QEMU
     (`public/aetheros-desktop.webp`, from the AetherOS repo's `docs/media`).
 * **Stack — Tab.01.** Tools × projects matrix instead of a badge wall: filled
@@ -98,9 +103,11 @@ violet and orchid appear only as soft ambient light.
 
 **Backdrop light.** The page tone is a single graphite (`--color-carbon`);
 light comes from the backdrop scene (FIG.00) in the same cold palette — volt
-and ice columns, rare lime pulses. Its brightness is capped so every text
-tier keeps its contrast target over the brightest point of the scene, and
-the horizon haze is kept edge-free so it never reads as a highlighted row.
+and ice columns, rare lime pulses — plus the city's few warm windows and
+red tail lights. Text in
+`main` and `footer` carries a soft shadow in the page tone, which dims the
+city lights right behind each letter; dark-on-light text opts out. The city
+glow and the horizon haze are kept edge-free so they never read as a highlighted row.
 Until the first frame, without WebGL, or with Save-Data, a static gradient
 in the same tone stands in. (This replaces the earlier per-section colour
 ambience.)
